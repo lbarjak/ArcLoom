@@ -22,3 +22,27 @@ All 16 block-zero fixture cells passed including compiled C controls and graph e
 ## Planned live comparison
 
 Five randomized blocks of all 16 cells (seed 70731). Compare C with guarded updates. Both arms get the same routing table, behavioral requirements and handler vocabulary, then individual queries and one atomic edit. Report all-turn token usage, costs, latencies, correctness, wrong targets, regressions and missing trials per size and task. Separate discovery from edit costs. Guarded exposes existing Boolean predicates and conditional literal assignments to selected and event, a narrower operation set than C. The two tasks exercise different behaviors so their difference cannot isolate the effect of handler count alone.
+
+## Scaling charts
+
+![Offline query response bytes for C and ArcLoom by task and program size](charts/offline.svg)
+
+The four sizes differ only in catalog overhead for these fixed query paths. Each extra catalog byte affects both arms equally. This figure measures serialized response bytes, excluding edits. Live token use and API cost require the provider measurements.
+
+| Nodes | Repeat C | Repeat ArcLoom | Invalidation C | Invalidation ArcLoom |
+| ---: | ---: | ---: | ---: | ---: |
+| 152 | 746 | 730 | 1083 | 1003 |
+| 456 | 784 | 768 | 1121 | 1041 |
+| 1520 | 917 | 901 | 1254 | 1174 |
+| 5016 | 1354 | 1338 | 1691 | 1611 |
+
+Run [charts.py](charts.py) with Python 3 and Matplotlib (tested with 3.10.8) from this directory.
+
+    python3 charts.py --reference-dir /path/to/Le_1_Pro/native-lvgl-hmi
+    python3 charts.py --trials verified-trials.csv
+
+The second command requires one verified row per trial including failed edits, blocks 0–4, node counts as above, tasks repeat/invalidate and arms c/guarded. Use all-call sums within each trial. The CSV header is
+
+    block,nodes,task,arm,prompt_tokens,completion_tokens,total_tokens,latency_seconds,cost_usd
+
+It renders six SVGs with separate task panels. Each point summarizes five trials. The cost ratio divides median ArcLoom cost by median C cost at the same size. A value of 1 represents parity. No live points are drawn from missing or simulated trials in this report.
