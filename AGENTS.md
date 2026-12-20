@@ -7,6 +7,7 @@ Read [README.md](README.md) and [docs/le1pro-target.md](docs/le1pro-target.md) b
 - Use English for project source, identifiers, documentation, tests, and commit messages.
 - Keep the first use case and its acceptance criteria anchored to Le_1_Pro v1.3.0. That repository is a read-only reference, not an active task inbox or a target for modifications.
 - Prefer small, reviewable, behavior-driven changes and deterministic tools. Record design choices, assumptions and unresolved questions. Do not describe a proposed design as implemented.
+- Maintain the main README's public project journey as development progresses. Record dated, verified milestones, design rationale, links to reproducible experiments, limitations and the next open question. Keep plans separate from demonstrated results; preserve the origin and name story.
 - The canonical program graph is machine-oriented; human readability is not a requirement for its representation. Optimize graph encoding and edit protocols through measurable AI efficiency, correctness and deterministic processing. Do not invent a human-facing ArcLoom syntax unless a future decision explicitly calls for it.
 - C generation is a core requirement. Generated C is the human-readable review surface. Keep generation deterministic, semantics-preserving and readable; edit the canonical graph, not the generated C.
 - Start with a portable semantic kernel, then verify the C backend against it. Add a feature only for a clear semantic or reference-workload need; keep language-independent tests.
