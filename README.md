@@ -145,8 +145,9 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 001](experiments/001-graph-encoding/README.md) | Four reversible encodings of the same 14-node graph; byte-identical generated C; all 256 reference comparisons passed. |
 | 2026-12-20 | Experiment 001 — fixed-record extension | Prompted by the comparison with RISC instruction lengths, we added two truly fixed-length encodings. The restricted 32-bit word reduced the graph payload to 65 bytes; all six encodings produced identical C and passed the reference checks. |
 | 2026-12-20 | Experiment 001 — 64-bit extension | 121 bytes with all i32 constants and a 14-bit node-ID field; 1,024-node synthetic graph round trip; all seven encodings passed the original reference comparisons. |
-| 2026-12-20 | [Experiment 002](experiments/002-ai-edit/README.md) — AI edit pilot | Prepared five controlled interaction arms and a deterministic grader. All five authored fixtures passed 256/256; unchanged responses failed the three new cases. No model trials yet. |
-| Next | Independent AI trials | Measure actual model token costs, first-attempt correctness and repair effort before choosing a representation. |
+| 2026-12-20 | [Experiment 002](experiments/002-ai-edit/README.md) — AI edit pilot | Prepared five controlled interaction arms and a deterministic grader. All five authored fixtures passed 256/256; unchanged responses failed the three new cases. |
+| 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-pilot-report.md) — first live pilot | n=1 per arm with `deepseek/deepseek-v4.1-flash-1214` via OpenRouter: 5/5 requests attempted, 4 arms passed 256/256, `word64-hex` returned empty content after exhausting the 2,048-token limit in reasoning. Reported cost USD 0.00148206; upstream provider routing varied. |
+| Next | Repeated independent AI trials | Measure actual model token costs, first-attempt correctness and repair effort with fixed serving conditions before choosing a representation. |
 
 ### Roadmap
 

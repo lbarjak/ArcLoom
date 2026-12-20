@@ -1,7 +1,7 @@
 # Experiment 002 — AI program editing: preparation and grading
 
 **Date:** 2026-12-20  
-**Status:** Offline harness tested. No independent model trials or token measurements have been run yet.
+**Status:** Offline harness tested. One independent five-request live pilot executed on 2026-12-20 (n=1 per arm); see the [pilot report](2026-12-20-pilot-report.md).
 
 ## Why this follows Experiment 001
 
@@ -59,7 +59,21 @@ python3 experiments/002-ai-edit/experiment.py judge numeric-patch /path/to/answe
 
 The runner writes prompts to the requested directory and refuses to overwrite an existing prompt. The judge returns compilation status, number of cases passed, and the first counterexample or diagnostic. An unsuccessful judgment exits nonzero. Generated C and shared libraries are temporary. The runner does not call any model API, read API credentials, make network requests or access a device.
 
-## Model trial protocol (pending)
+## Independent five-request live pilot (2026-12-20)
+
+The first owner-approved live pilot used `deepseek/deepseek-v4.1-flash-1214` through OpenRouter, exactly one direct request per arm in the recorded order `word64-hex, c, numeric-patch, object-json, numeric-rows` (seed `1421721824`). All requests used the same neutral system message, unmodified prepared prompt, `max_tokens` 2048, temperature 0.0 and `reasoning.effort` `low`. No tools, retries or repairs were used.
+
+| Arm | First-attempt result | Output tokens (reasoning) | Reported cost (USD) |
+| --- | --- | ---: | ---: |
+| `c` | 256/256 | 209 (209) | 0.00002814 |
+| `object-json` | 256/256 | 594 (362) | 0.000329616 |
+| `numeric-rows` | 256/256 | 944 (830) | 0.00033423 |
+| `word64-hex` | 0/256 — empty content, `finish_reason: length` | 2048 (2048) | 0.00021762 |
+| `numeric-patch` | 256/256 | 702 (660) | 0.00057245 |
+
+Total provider-reported cost was USD 0.00148206 across five attempted requests; the conservative pre-request bound was USD 0.0834271, below the USD 1.00 ceiling. OpenRouter routed the requests across four upstream providers, which is an uncontrolled confound. This is a feasibility pilot with n=1 per arm, not statistical evidence of representation superiority. See the [dated pilot report](2026-12-20-pilot-report.md) and [sanitized results](2026-12-20-pilot-results.json) for exact settings, hashes, response text, usage and grader output.
+
+## Model trial protocol
 
 1. Choose a model with a documented, exact model ID and a provider returning token usage. Use fresh independent contexts for each arm/trial. No access to this repository, its fixture answers, other arm answers or previous results; send only the corresponding prepared prompt and the same neutral system message. Do not copy fixture answers into a live model's context.
 2. Hold model, settings, effort, context window, output limit and system message constant. If settings cannot be held or reported, note the limitation. Randomize the order and repeat each arm (for example 10 independent attempts per arm) where budget permits; retain failures, refusals and truncated responses.
@@ -67,4 +81,4 @@ The runner writes prompts to the requested directory and refuses to overwrite an
 4. For a repair round, give only the same grader-produced diagnostics to the same conversation, with identical allowed attempt limits for every arm. Count all repair tokens and calls. Do not add information selectively to a representation to make it pass.
 5. Report aggregate success rates and distributions of total input/output tokens, repairs and elapsed time. Include model/provider/version, date, exact prompt version, settings, and trial counts. Record provider errors separately from algorithmic failures; do not throw away failed attempts. The small finite task is a pilot; conclusions must be retested with larger unrelated tasks and true query/edit tools.
 
-No external model endpoint has yet been invoked. No API cost has been incurred by this runner. A model choice and approved trial budget are still needed before the actual benchmark.
+The offline runner itself does not call any model API, read API credentials, make network requests or access a device. A separate credential-free pilot driver (`pilot.py`) records the 2026-12-20 five-request pilot; repeated or larger model trials still require a separate approved budget.
