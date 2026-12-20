@@ -6,7 +6,18 @@ An experimental systems-language project exploring whether AI agents can produce
 
 **Started:** December 20, 2026 · **Status:** Research and early experiments
 
-The first graph-encoding experiment has passed its host checks. There is no general-purpose ArcLoom compiler, settled language specification or ArcLoom application yet. The reference application already runs on real hardware in C.
+The prototype generates C17 from small typed graphs. The original C application runs on the device. ArcLoom testing so far covers host-side models and edits. The project has no general-purpose compiler or device port yet.
+
+## Findings through Experiment 008
+
+For the two HMI changes tested, **C had lower median API cost in every measured size and depth comparison**. Some ArcLoom edits used fewer total tokens. Those reductions did not produce a cost crossover.
+
+| Study | Variable | C first-edit passes | Guarded first-edit passes |
+| --- | --- | ---: | ---: |
+| [007 charts](experiments/007-scaling/README.md#live-scaling-charts) | Independent module count | 40/40 | 37/40 |
+| [008 charts](experiments/008-depth/README.md) | Forwarding aliases along a path | 40/40 | 35/40 |
+
+Both interfaces located the right source on the first query in all 80 depth trials. Three guarded edits used invalid predicates, one trial ran out of calls and one hit the output limit. All accepted edits passed the differential tests. These results cover one model and provider, five trials per cell and synthetic variations on one HMI. The studies are reported separately. Broader claims about language choice would require other workloads.
 
 - [Original Le_1_Pro project](https://github.com/lbarjak/Le_1_Pro) — the working native C application and its development history.
 - [Project journey and current progress](#project-journey) — what has been done and what comes next.
