@@ -1,0 +1,244 @@
+{
+  "schema": "arcloom-experiment-006-live-preregistration-v1",
+  "created_at": "2026-12-20T19:49:48Z",
+  "branch": "experiment/006-compact",
+  "reference_blobs": {
+    "hmi_model.h": "01fbd09d22dae3468568f92d38c981dea79afce0",
+    "hmi_model.c": "ae47b2cb23071899b5ca421c4ecc8489a61c4745"
+  },
+  "endpoint_snapshot": {
+    "endpoint_count": 62,
+    "provider_name": "Relace",
+    "tag": "relace/prime",
+    "service_tier": "priority",
+    "pricing_prompt_per_token": 2e-08,
+    "pricing_completion_per_token": 1e-07,
+    "pricing_cache_read_per_token": 1.4e-08,
+    "max_completion_tokens": 943718,
+    "context_length": 1048576,
+    "status": 0,
+    "supported_parameters": [
+      "frequency_penalty",
+      "include_reasoning",
+      "logit_bias",
+      "logprobs",
+      "max_tokens",
+      "min_p",
+      "parallel_tool_calls",
+      "presence_penalty",
+      "reasoning",
+      "reasoning_effort",
+      "repetition_penalty",
+      "response_format",
+      "stop",
+      "structured_outputs",
+      "temperature",
+      "tool_choice",
+      "tools",
+      "top_k",
+      "top_logprobs",
+      "top_p"
+    ]
+  },
+  "settings": {
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider_routing": {
+      "order": [
+        "relace/prime"
+      ],
+      "allow_fallbacks": false
+    },
+    "pinned_endpoint_slug": "relace/prime",
+    "expected_provider": "Relace",
+    "expected_service_tier": "priority",
+    "system_message": "You modify a small HMI state-transition model using only the provided tools. Use strict JSON tool arguments and stop after your one final edit.",
+    "user_message": "Goal: implement one benchmark behavior change in the release handler.\nTarget for every arm: handler `up` (C function `hmi_model_touch_up`) and output roots/state fields `selected` and `event`. On a valid repeat release (an eligible release on the already selected control), clear `selected` to -1 and emit `event` -2. On an eligible release on a different control, behavior is unchanged: select that control and emit its control value. On an ineligible release, behavior is unchanged: emit -1 and preserve baseline state behavior. Preserve every other handler's behavior and the ABI.\n\nABI and domain facts:\n- State has six i32 fields: width, height, selected, active_control, pointer_id, touch_active.\n- Control values: -1 = no control, 0 = red, 1 = yellow, 2 = green.\n- Handler `up(state, pointer_id, x, y)` returns the event; its output roots are `selected` and `event`.\n- Handler signatures: init(state,width,height), resize(state,width,height), clear(state), cancel(state), down(state,pointer_id,x,y), move(state,pointer_id,x,y), up(state,pointer_id,x,y), touch_cancel(state,pointer_id).\n- All state fields and event/return values are i32; preserve baseline behavior for all relevant i32 inputs besides this repeat-release change.\n- Queries and edits are restricted to the release handler/outputs named above. You may call the query tool, then make one final edit. A trial stops at the first edit attempt or after five model calls. There is no filesystem access; use only the tools.",
+    "temperature": 0.0,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "stream": false,
+    "tool_choice": "required",
+    "parallel_tool_calls": false,
+    "max_calls_per_trial": 5,
+    "max_total_submissions": 75,
+    "max_request_context_bytes": 32768,
+    "budget_usd": 1.0,
+    "prompt_price_per_token": 2e-08,
+    "completion_price_per_token": 1e-07,
+    "completion_safety_factor": 2,
+    "fee_tax_safety_factor": 2,
+    "conservative_per_call_bound_usd": 0.00294912,
+    "conservative_all_75_calls_bound_usd": 0.221184
+  },
+  "schedule_seed": 1904197957,
+  "schedule": [
+    {
+      "trial": 1,
+      "trial_id": "trial-001",
+      "block": 1,
+      "position": 1,
+      "arm": "c"
+    },
+    {
+      "trial": 2,
+      "trial_id": "trial-002",
+      "block": 1,
+      "position": 2,
+      "arm": "semantic"
+    },
+    {
+      "trial": 3,
+      "trial_id": "trial-003",
+      "block": 1,
+      "position": 3,
+      "arm": "guarded"
+    },
+    {
+      "trial": 4,
+      "trial_id": "trial-004",
+      "block": 2,
+      "position": 1,
+      "arm": "semantic"
+    },
+    {
+      "trial": 5,
+      "trial_id": "trial-005",
+      "block": 2,
+      "position": 2,
+      "arm": "guarded"
+    },
+    {
+      "trial": 6,
+      "trial_id": "trial-006",
+      "block": 2,
+      "position": 3,
+      "arm": "c"
+    },
+    {
+      "trial": 7,
+      "trial_id": "trial-007",
+      "block": 3,
+      "position": 1,
+      "arm": "guarded"
+    },
+    {
+      "trial": 8,
+      "trial_id": "trial-008",
+      "block": 3,
+      "position": 2,
+      "arm": "c"
+    },
+    {
+      "trial": 9,
+      "trial_id": "trial-009",
+      "block": 3,
+      "position": 3,
+      "arm": "semantic"
+    },
+    {
+      "trial": 10,
+      "trial_id": "trial-010",
+      "block": 4,
+      "position": 1,
+      "arm": "guarded"
+    },
+    {
+      "trial": 11,
+      "trial_id": "trial-011",
+      "block": 4,
+      "position": 2,
+      "arm": "c"
+    },
+    {
+      "trial": 12,
+      "trial_id": "trial-012",
+      "block": 4,
+      "position": 3,
+      "arm": "semantic"
+    },
+    {
+      "trial": 13,
+      "trial_id": "trial-013",
+      "block": 5,
+      "position": 1,
+      "arm": "semantic"
+    },
+    {
+      "trial": 14,
+      "trial_id": "trial-014",
+      "block": 5,
+      "position": 2,
+      "arm": "guarded"
+    },
+    {
+      "trial": 15,
+      "trial_id": "trial-015",
+      "block": 5,
+      "position": 3,
+      "arm": "c"
+    }
+  ],
+  "prompts": {
+    "c": {
+      "system_message_sha256": "3368c10851a6069ada4be0d042807ce3a00281d13d90bb2de50f264255d35c33",
+      "user_message_sha256": "ad9762fdb05eacf467be20984b597fce366f528ed2e0091422c8de5a8b76356c",
+      "tools_sha256": "fc165d6bf659c6286121037984b32faa0c70c09b24fff450add594972f27554f",
+      "tool_names": [
+        "query",
+        "edit"
+      ]
+    },
+    "semantic": {
+      "system_message_sha256": "3368c10851a6069ada4be0d042807ce3a00281d13d90bb2de50f264255d35c33",
+      "user_message_sha256": "ad9762fdb05eacf467be20984b597fce366f528ed2e0091422c8de5a8b76356c",
+      "tools_sha256": "35bc1f34e3c2a1f6fffbc832acff96d21e13790fe3dffeb7f8e4b69b1f85b18b",
+      "tool_names": [
+        "query",
+        "edit"
+      ]
+    },
+    "guarded": {
+      "system_message_sha256": "3368c10851a6069ada4be0d042807ce3a00281d13d90bb2de50f264255d35c33",
+      "user_message_sha256": "ad9762fdb05eacf467be20984b597fce366f528ed2e0091422c8de5a8b76356c",
+      "tools_sha256": "b6bafa63e001de246fd2e8047f05ec5392c92c7cd63271f45a0f5d6b8e593d24",
+      "tool_names": [
+        "query",
+        "edit"
+      ]
+    }
+  },
+  "artifacts": {
+    "experiments/006-compact/live_driver.py": "7fa8bec5a002c3076f9ae6b5ed58efaa51ecf1287fd626ab4178105b56346aff",
+    "experiments/006-compact/test_live.py": "7adecac72808c1bce21715ebe7e8049d5d0d08efc7d5b9221cea44ff788f2dc1",
+    "experiments/006-compact/guarded.py": "f46d646e4320b489c36ee21351d23e15c5b3d264f2b77990f9e79f60f7aee9bb",
+    "experiments/005-comparison/sandbox_grader.py": "48a0d212dc373af47c68a67d9151dce08daf00b48f7bd2920ed563903425c127",
+    "experiments/005-comparison/pilot.py": "974c7bafb051028cb8720c34da1c2ed0d18c370738d008c6d44ee80abe6e5128"
+  },
+  "isolation_preflight": {
+    "total_cases": 5769,
+    "pilot_cases": 841,
+    "held_out_cases": 4928,
+    "baseline_failed_cases": 28,
+    "baseline_first_edit_correct": false,
+    "controls": {
+      "c": {
+        "first_edit_correct": true,
+        "passed_cases": 5769,
+        "total_cases": 5769
+      },
+      "semantic": {
+        "first_edit_correct": true,
+        "passed_cases": 5769,
+        "total_cases": 5769
+      },
+      "guarded": {
+        "first_edit_correct": true,
+        "passed_cases": 5769,
+        "total_cases": 5769
+      }
+    },
+    "guarded_rejections": 9
+  },
+  "run_id": "2dae17fd10002ab3"
+}
