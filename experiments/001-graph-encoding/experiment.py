@@ -146,6 +146,7 @@ def dec_binary(data):
 BINARY_HEADER = struct.Struct("<BII")
 FULL_RECORD = struct.Struct("<IBiii")  # 4-byte ID, 1-byte opcode, 3 x i32
 WORD_RECORD = struct.Struct("<I")     # 32-bit word, little endian
+WORD64_RECORD = struct.Struct("<Q")   # 64-bit word, little endian
 
 
 def enc_fixed_full(g):
@@ -237,6 +238,61 @@ def dec_fixed_word(data):
     return validate((v, result, tuple(nodes)))
 
 
+def enc_fixed_word64(g):
+    # 8-bit opcode | 14-bit explicit node ID | 3 x 14-bit operands.
+    # Constants use the 42-bit payload, but the language's i32 semantic
+    # domain is still enforced. No extra constant bits change the type.
+    v, result, nodes = g
+    buf = bytearray(BINARY_HEADER.pack(v, result, len(nodes)))
+    for ident, op, *args in nodes:
+        opcode = OPS.index(op)
+        if type(ident) is not int or not 0 <= ident < (1 << 14) or opcode >= 256:
+            raise ValueError("node ID or opcode not representable in 64-bit word")
+        if len(args) != ARITY[op] or any(type(a) is not int for a in args):
+            raise ValueError("invalid operands")
+        if op == "const":
+            value = args[0]
+            if not -(2**31) <= value < 2**31:
+                raise ValueError("constant is outside the i32 semantic domain")
+            payload = value & ((1 << 42) - 1)
+        else:
+            if any(not 0 <= a < (1 << 14) for a in args):
+                raise ValueError("operand not representable in 14-bit slot")
+            args += [0] * (3 - len(args))
+            payload = (args[0] << 28) | (args[1] << 14) | args[2]
+        word = (opcode << 56) | (ident << 42) | payload
+        buf.extend(WORD64_RECORD.pack(word))
+    return bytes(buf)
+
+
+def dec_fixed_word64(data):
+    v, result, count = read_fixed_header(data, WORD64_RECORD)
+    nodes = []
+    for i in range(count):
+        pos = BINARY_HEADER.size + i * WORD64_RECORD.size
+        word, = WORD64_RECORD.unpack_from(data, pos)
+        opcode = word >> 56
+        ident = (word >> 42) & ((1 << 14) - 1)
+        if not 0 <= opcode < len(OPS):
+            raise ValueError("invalid opcode")
+        op = OPS[opcode]
+        payload = word & ((1 << 42) - 1)
+        if op == "const":
+            immediate = payload - (1 << 42) if payload & (1 << 41) else payload
+            # validate() enforces the full, but only, i32 range afterward.
+            args = [immediate]
+        else:
+            mask = (1 << 14) - 1
+            slots = [(payload >> 28) & mask, (payload >> 14) & mask, payload & mask]
+            arity = ARITY[op]
+            if any(slots[arity:]):
+                raise ValueError("nonzero unused operand field")
+            args = slots[:arity]
+        nodes.append((ident, op, *args))
+    return validate((v, result, tuple(nodes)))
+
+
+
 def test_fixed_records():
     def rejected(operation):
         try:
@@ -246,10 +302,11 @@ def test_fixed_records():
         raise AssertionError("invalid fixed-record encoding accepted")
 
     # Exact layout and direct record addressing via the common header.
-    assert FULL_RECORD.size == 17 and WORD_RECORD.size == 4
+    assert FULL_RECORD.size == 17 and WORD_RECORD.size == 4 and WORD64_RECORD.size == 8
     for encode, decode, record, opcode_offset, padding_offset in (
         (enc_fixed_full, dec_fixed_full, FULL_RECORD, 4, 9),
         (enc_fixed_word, dec_fixed_word, WORD_RECORD, 3, 0),
+        (enc_fixed_word64, dec_fixed_word64, WORD64_RECORD, 7, 0),
     ):
         raw = encode(GRAPH)
         assert len(raw) == BINARY_HEADER.size + len(NODES) * record.size
@@ -269,10 +326,43 @@ def test_fixed_records():
     for value in (-(2**31), 2**31 - 1):
         variant = (1, RESULT, NODES[:5] + ((5, "const", value),) + NODES[6:])
         assert dec_fixed_full(enc_fixed_full(variant)) == variant
+        assert dec_fixed_word64(enc_fixed_word64(variant)) == variant
         rejected(lambda: enc_fixed_word(variant))
     for value in (-(2**23), 2**23 - 1):
         variant = (1, RESULT, NODES[:5] + ((5, "const", value),) + NODES[6:])
         assert dec_fixed_word(enc_fixed_word(variant)) == variant
+
+    # Upper 64-bit-word ID boundary and out-of-range rejection.
+    for delta in ((1 << 14) - 1 - RESULT, (1 << 14) - RESULT):
+        shifted = tuple((n[0] + delta, n[1], *(n[2:] if n[1] in ("param", "const")
+                                              else (a + delta for a in n[2:]))) for n in NODES)
+        variant = (VERSION, RESULT + delta, shifted)
+        if variant[1] == (1 << 14) - 1:
+            assert dec_fixed_word64(enc_fixed_word64(variant)) == variant
+        else:
+            rejected(lambda: enc_fixed_word64(variant))
+
+    # Reject i32 overflow even if the 42-bit binary immediate can hold it.
+    for value in (-(2**31) - 1, 2**31):
+        variant = (VERSION, RESULT, NODES[:5] + ((5, "const", value),) + NODES[6:])
+        rejected(lambda: enc_fixed_word64(variant))
+        raw = bytearray(enc_fixed_word64(GRAPH))
+        pos = BINARY_HEADER.size + 5 * WORD64_RECORD.size
+        word, = WORD64_RECORD.unpack_from(raw, pos)
+        word = (word & ~((1 << 42) - 1)) | (value & ((1 << 42) - 1))
+        WORD64_RECORD.pack_into(raw, pos, word)
+        rejected(lambda: dec_fixed_word64(raw))
+
+    # A separate synthetic graph demonstrates more than 32 actual nodes.
+    # Each appended selection returns its predecessor on either branch.
+    nodes = NODES + tuple((i, "select", 0, i - 1, i - 1)
+                          for i in range(len(NODES), 1024))
+    large = (VERSION, 1023, nodes)
+    decoded = dec_fixed_word64(enc_fixed_word64(large))
+    assert decoded == large
+    rejected(lambda: enc_fixed_word(large))
+    for inputs in ((True, True, 0, 0, 1), (False, True, 2, 2, 1)):
+        assert evaluate(decoded, inputs) == evaluate(GRAPH, inputs)
 
     # A graph with explicit IDs above 31 remains valid in the full record
     # format. Compact words must reject it.
@@ -287,6 +377,38 @@ def test_fixed_records():
     variant = (VERSION, RESULT + 18, shifted)
     assert dec_fixed_word(enc_fixed_word(variant)) == variant
 
+    # Upper 64-bit-word ID boundary and out-of-range rejection.
+    for delta in ((1 << 14) - 1 - RESULT, (1 << 14) - RESULT):
+        shifted = tuple((n[0] + delta, n[1], *(n[2:] if n[1] in ("param", "const")
+                                              else (a + delta for a in n[2:]))) for n in NODES)
+        variant = (VERSION, RESULT + delta, shifted)
+        if variant[1] == (1 << 14) - 1:
+            assert dec_fixed_word64(enc_fixed_word64(variant)) == variant
+        else:
+            rejected(lambda: enc_fixed_word64(variant))
+
+    # Reject i32 overflow even if the 42-bit binary immediate can hold it.
+    for value in (-(2**31) - 1, 2**31):
+        variant = (VERSION, RESULT, NODES[:5] + ((5, "const", value),) + NODES[6:])
+        rejected(lambda: enc_fixed_word64(variant))
+        raw = bytearray(enc_fixed_word64(GRAPH))
+        pos = BINARY_HEADER.size + 5 * WORD64_RECORD.size
+        word, = WORD64_RECORD.unpack_from(raw, pos)
+        word = (word & ~((1 << 42) - 1)) | (value & ((1 << 42) - 1))
+        WORD64_RECORD.pack_into(raw, pos, word)
+        rejected(lambda: dec_fixed_word64(raw))
+
+    # A separate synthetic graph demonstrates more than 32 actual nodes.
+    # Each appended selection returns its predecessor on either branch.
+    nodes = NODES + tuple((i, "select", 0, i - 1, i - 1)
+                          for i in range(len(NODES), 1024))
+    large = (VERSION, 1023, nodes)
+    decoded = dec_fixed_word64(enc_fixed_word64(large))
+    assert decoded == large
+    rejected(lambda: enc_fixed_word(large))
+    for inputs in ((True, True, 0, 0, 1), (False, True, 2, 2, 1)):
+        assert evaluate(decoded, inputs) == evaluate(GRAPH, inputs)
+
 
 
 FORMATS = {
@@ -296,6 +418,7 @@ FORMATS = {
     "variable-record binary": (enc_binary, dec_binary),
     "fixed 17-byte record": (enc_fixed_full, dec_fixed_full),
     "fixed 32-bit word": (enc_fixed_word, dec_fixed_word),
+    "fixed 64-bit word": (enc_fixed_word64, dec_fixed_word64),
 }
 
 
@@ -417,6 +540,7 @@ def run(cc, reference_dir):
     print(f"Invalid graphs rejected: {len(invalid) * len(FORMATS)}/{len(invalid) * len(FORMATS)}")
     test_fixed_records()
     print("Fixed-record layout, malformed payload and boundary tests: PASS")
+    print("Fixed 64-bit word: 1024-node synthetic graph round trip PASS")
     with tempfile.TemporaryDirectory() as tmp:
         base = pathlib.Path(tmp)
         src = base / "generated.c"
