@@ -144,6 +144,7 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | Core design decision | The program graph is machine-oriented; readable generated C is the human review surface. No human-friendly graph syntax is required. |
 | 2026-12-20 | [Experiment 001](experiments/001-graph-encoding/README.md) | Four reversible encodings of the same 14-node graph; byte-identical generated C; all 256 reference comparisons passed. |
 | 2026-12-20 | Experiment 001 — fixed-record extension | Prompted by the comparison with RISC instruction lengths, we added two truly fixed-length encodings. The restricted 32-bit word reduced the graph payload to 65 bytes; all six encodings produced identical C and passed the reference checks. |
+| 2026-12-20 | Experiment 001 — 64-bit extension | 121 bytes with all i32 constants and a 14-bit node-ID field; 1,024-node synthetic graph round trip; all seven encodings passed the original reference comparisons. |
 | Next | AI interaction experiment | Compare real token costs, edit correctness and repair effort with equivalent C tasks before choosing a representation. |
 
 ### Roadmap
@@ -162,7 +163,7 @@ Language features will be driven by the target workload and demonstrated by smal
 
 ## Research experiments
 
-### 001 — Six encodings for one typed graph
+### 001 — Seven encodings for one typed graph
 
 The question was whether different machine-oriented representations of an identical decision graph can regenerate the same C code. The slice of the HMI under test decides whether a released touch should change the selected color.
 
@@ -174,10 +175,11 @@ The question was whether different machine-oriented representations of an identi
 | Binary with fixed-width fields, variable record length | 171 bytes |
 | Fixed 17-byte records | 247 bytes |
 | Fixed 32-bit words (restricted domain) | 65 bytes |
+| Fixed 64-bit words (full i32 constants, 14-bit node IDs) | 121 bytes |
 
-All six encodings round-tripped exactly, and all produced byte-identical C. The generated function was compiled with a strict C17 configuration and passed every one of the 256 input combinations against the pinned original HMI model's selection-event behavior.
+All seven encodings round-tripped exactly, and all produced byte-identical C. The generated function was compiled with a strict C17 configuration and passed every one of the 256 input combinations against the pinned original HMI model's selection-event behavior.
 
-**What we learned:** in the initial four-format comparison, numeric text was smaller than the variable-record binary format. Inspired by RISC, we then compared genuinely fixed-length records. The full-width 17-byte record was larger, whereas the compact 32-bit word was smallest. Its 3-bit opcode, 5-bit explicit node ID and 24-bit operand payload impose tighter limits on graph size and constant values. Storage size alone does not establish AI efficiency, and neither result selects a final format.
+**What we learned:** in the initial four-format comparison, numeric text was smaller than the variable-record binary format. Inspired by RISC, we then compared genuinely fixed-length records. The full-width 17-byte record was larger, whereas the compact 32-bit word was smallest. Its 3-bit opcode, 5-bit explicit node ID and 24-bit operand payload impose tighter limits on graph size and constant values. The subsequent 64-bit format (8-bit opcode, 14-bit ID and three 14-bit operand slots) preserved all i32 constants and round-tripped a 1,024-node synthetic graph. Only the original 14-node graph was compared through compiled C against the reference. Storage size alone does not establish AI efficiency, and none of these results selects a final format.
 
 **Read the [full experiment and reproducible runner](experiments/001-graph-encoding/README.md).** The report contains the exact scope, test methodology, reference identification, commands and limitations.
 
