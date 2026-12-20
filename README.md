@@ -148,16 +148,17 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/README.md) — AI edit pilot | Prepared five controlled interaction arms and a deterministic grader. All five authored fixtures passed 256/256; unchanged responses failed the three new cases. |
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-pilot-report.md) — first live pilot | n=1 per arm with `deepseek/deepseek-v4.1-flash-1214` via OpenRouter: 5/5 requests attempted, 4 arms passed 256/256, `word64-hex` returned empty content after exhausting the 2,048-token limit in reasoning. Reported cost USD 0.00148206; upstream provider routing varied. |
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-repeat-report.md) — pinned 25-request repeat | Pre-registered five blocks with endpoint pinned to Relace `relace/prime` (`priority`, fallbacks off) and common `max_tokens` 4096: 25/25 attempted, 20/25 passed 256/256, all five `word64-hex` attempts truncated empty after 4,096 reasoning tokens. Reported cost USD 0.00384736 (conservative bound USD 0.0433998). Separate from the unpinned pilot and not pooled with it. |
-| Next | Repeated independent AI trials | Measure actual model token costs, first-attempt correctness and repair effort with fixed serving conditions on larger tasks before choosing a representation. |
+| 2026-12-20 | [Experiment 003](experiments/003-query-edit/README.md) — selective AI query/edit interface | Offline prototype: 9 functions, 152 graph nodes; a bounded query exposes 12 nodes; tool allocates IDs and atomically validates root edits. Graph evaluator and generated C agree with the archived C oracle and the hypothetical repeat-tap change (48,841 geometry inputs, 640 release combinations per version, 10,000 seeded transitions). Scoped C control also passes. Authored trace: 1,307 vs 1,109 payload bytes (graph vs C), not tokens; no new model calls. |
+| Next | Independent tool-using AI trials | Compare target-selective graph and C interfaces with identical tasks, model/provider settings, full tool-call token accounting and safe candidate grading before choosing a representation. |
 
 ### Roadmap
 
 | Stage | Deliverable | Status |
 | --- | --- | --- |
 | 0 — Foundation | Project vision, reference target, experimental protocol | Complete |
-| 1 — Language kernel | Typed graph schema, elementary values, pure operations, records, state transitions and deterministic validation | Exploration: Experiment 001 |
-| 2 — C backend | Generate compilable C17, test semantics, diagnostics and native ABI boundaries | Small experimental emitter only |
-| 3 — HMI model | Reproduce hit-testing and touch/selection behavior; compare with the pinned C reference | One decision tested; full model pending |
+| 1 — Language kernel | Typed graph schema, elementary values, pure operations, records, state transitions and deterministic validation | Exploration: Experiments 001 and 003 |
+| 2 — C backend | Generate compilable C17, test semantics, diagnostics and native ABI boundaries | Small experimental emitters, including multi-output HMI transitions |
+| 3 — HMI model | Reproduce hit-testing and touch/selection behavior; compare with the pinned C reference | Portable state/geometry projection tested in Experiment 003; full model and device integration pending |
 | 4 — Frame and event integration | Checked frame operations, resource lifetimes, timer/input adapters and LVGL bindings | Planned |
 | 5 — Android port | Native API 21 build, APK/launcher and on-device parity after explicit approval | Planned |
 | 6 — Benchmark | Matched C vs ArcLoom development and runtime measurements; revise the language based on evidence | Planned |
@@ -198,12 +199,19 @@ The targeted graph patch fixture required only 72 answer bytes versus 133 for th
 
 Two independent live cohorts have since been run with recorded settings, prompt hashes and provider-reported token usage: the five-request pilot and the pinned 25-request repeat (five attempts per arm). Both used one model and one small hypothetical edit task; neither establishes general AI-programming efficiency or representation superiority, and the cohorts differ in serving control and output limit, so they are not pooled. The repeat confirmed that compact storage/response size did not imply lower model token cost or reliable completion, with one graph interface truncated empty at the fixed output limit.
 
+### 003 — Query/edit rather than raw graph encoding
+
+A new interactive prototype lets an AI discover named handlers, read bounded dependency slices and replace typed output roots atomically without constructing binary words or manually allocating IDs. A scoped C query/edit control has equivalent selective access to the archived HMI source. The offline exercise covers a substantially larger portable state/geometry workload and passes host differential tests before and after the hypothetical repeat-tap change. The graph exposes only 12 of 152 nodes in its authored interaction, but its complete request/response payload is still larger than C's. This is feasibility evidence for the interface, not evidence of fewer model tokens. The prototype is in-memory and has no new binary codec or production compiler.
+
+**[Read Experiment 003 and the reproducible query/edit demonstration](experiments/003-query-edit/README.md).**
+
 ## Repository
 
 - [Original Le_1_Pro repository and project history](https://github.com/lbarjak/Le_1_Pro)
 - [Pinned reference target and acceptance criteria](docs/le1pro-target.md)
 - [Experiment 001](experiments/001-graph-encoding/README.md)
 - [Experiment 002](experiments/002-ai-edit/README.md)
+- [Experiment 003](experiments/003-query-edit/README.md)
 - [Agent working rules](AGENTS.md)
 
 There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
