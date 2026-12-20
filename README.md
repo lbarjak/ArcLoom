@@ -149,7 +149,8 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-pilot-report.md) — first live pilot | n=1 per arm with `deepseek/deepseek-v4.1-flash-1214` via OpenRouter: 5/5 requests attempted, 4 arms passed 256/256, `word64-hex` returned empty content after exhausting the 2,048-token limit in reasoning. Reported cost USD 0.00148206; upstream provider routing varied. |
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-repeat-report.md) — pinned 25-request repeat | Pre-registered five blocks with endpoint pinned to Relace `relace/prime` (`priority`, fallbacks off) and common `max_tokens` 4096: 25/25 attempted, 20/25 passed 256/256, all five `word64-hex` attempts truncated empty after 4,096 reasoning tokens. Reported cost USD 0.00384736 (conservative bound USD 0.0433998). Separate from the unpinned pilot and not pooled with it. |
 | 2026-12-20 | [Experiment 003](experiments/003-query-edit/README.md) — selective AI query/edit interface | Offline prototype: 9 functions, 152 graph nodes; a bounded query exposes 12 nodes; tool allocates IDs and atomically validates root edits. Graph evaluator and generated C agree with the archived C oracle and the hypothetical repeat-tap change (48,841 geometry inputs, 640 release combinations per version, 10,000 seeded transitions). Scoped C control also passes. Authored trace: 1,307 vs 1,109 payload bytes (graph vs C), not tokens; no new model calls. |
-| Next | Independent tool-using AI trials | Compare target-selective graph and C interfaces with identical tasks, model/provider settings, full tool-call token accounting and safe candidate grading before choosing a representation. |
+| 2026-12-20 | [Experiment 005](experiments/005-comparison/2026-12-20-live-report.md) — scoped C, graph and semantic live trials | Owner-approved, pre-registered 15-trial run (5 blocks × 3 arms) with `deepseek/deepseek-v4.1-flash-1214` pinned to Relace `relace/prime`, tool calling, 4096-token output limit and 32 KiB request bound: 15/15 first edits accepted and passed 5,769/5,769 differential cases (841 pilot + 4,928 held-out), 52/75 submissions used, provider-reported cost USD 0.002800984 (conservative bound USD 0.221184), zero failures. Unchanged baseline fails 28/5,769. Model edits were compiled and executed only inside an isolated `bwrap` sandbox. |
+| Next | Larger and independent AI trials | Extend the scoped-interface comparison to larger programs, multiple held-out tasks and stronger untrusted-code/device boundaries; single-task n=5 results are not evidence of general representation superiority. |
 
 ### Roadmap
 
@@ -205,6 +206,14 @@ A new interactive prototype lets an AI discover named handlers, read bounded dep
 
 **[Read Experiment 003 and the reproducible query/edit demonstration](experiments/003-query-edit/README.md).**
 
+### 005 — Scoped C, graph and semantic live edit trials
+
+The first live tool-using comparison ran 15 pre-registered trials (five per arm: scoped C, graph node query/edit, and semantic named-expression query/edit) on the identical repeat-release task. Requests went directly to `deepseek/deepseek-v4.1-flash-1214` through one pinned OpenRouter endpoint (`relace/prime`, priority tier, fallbacks disabled), with identical task/ABI facts, arm-specific concise tool schemas, temperature 0.0, low reasoning, 4096 max completion tokens and a 32 KiB context bound. Tool access was limited to catalog/query/inspect and one final edit; model edits were validated for scope and freshness, then compiled and executed only in a no-network, no-secret, no-host-write `bwrap` sandbox and compared against a pinned-reference oracle on 841 pilot plus 4,928 held-out cases.
+
+All 15 trials reached an accepted first edit and passed 5,769/5,769 cases each (graph evaluator and generated C agreed with the oracle; evaluator-vs-C mismatches 0). The run used 52 of 75 allowed submissions; provider-reported cost was USD 0.002800984 against a pre-registered conservative all-75-call bound of USD 0.221184. Cross-arm token/latency/cost differences on this single small task are descriptive only; no failure modes occurred, while the unchanged baseline fails 28/5,769 cases. Raw envelopes, hidden reasoning, credentials and private ledger data were not published.
+
+**[Read the Experiment 005 report and data](experiments/005-comparison/README.md).**
+
 ## Repository
 
 - [Original Le_1_Pro repository and project history](https://github.com/lbarjak/Le_1_Pro)
@@ -212,6 +221,7 @@ A new interactive prototype lets an AI discover named handlers, read bounded dep
 - [Experiment 001](experiments/001-graph-encoding/README.md)
 - [Experiment 002](experiments/002-ai-edit/README.md)
 - [Experiment 003](experiments/003-query-edit/README.md)
+- [Experiment 005](experiments/005-comparison/README.md)
 - [Agent working rules](AGENTS.md)
 
 There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
