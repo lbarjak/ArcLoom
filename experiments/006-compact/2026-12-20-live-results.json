@@ -1,0 +1,5595 @@
+{
+  "schema": "arcloom-experiment-006-live-results-v2",
+  "experiment": "006-compact",
+  "run_id": "2dae17fd10002ab3",
+  "schedule_seed": 1904197957,
+  "started_at": "2026-12-20T19:50:03Z",
+  "completed_at": "2026-12-20T19:50:47Z",
+  "settings": {
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider_routing": {
+      "order": [
+        "relace/prime"
+      ],
+      "allow_fallbacks": false
+    },
+    "pinned_endpoint_slug": "relace/prime",
+    "expected_provider": "Relace",
+    "expected_service_tier": "priority",
+    "system_message": "You modify a small HMI state-transition model using only the provided tools. Use strict JSON tool arguments and stop after your one final edit.",
+    "user_message": "Goal: implement one benchmark behavior change in the release handler.\nTarget for every arm: handler `up` (C function `hmi_model_touch_up`) and output roots/state fields `selected` and `event`. On a valid repeat release (an eligible release on the already selected control), clear `selected` to -1 and emit `event` -2. On an eligible release on a different control, behavior is unchanged: select that control and emit its control value. On an ineligible release, behavior is unchanged: emit -1 and preserve baseline state behavior. Preserve every other handler's behavior and the ABI.\n\nABI and domain facts:\n- State has six i32 fields: width, height, selected, active_control, pointer_id, touch_active.\n- Control values: -1 = no control, 0 = red, 1 = yellow, 2 = green.\n- Handler `up(state, pointer_id, x, y)` returns the event; its output roots are `selected` and `event`.\n- Handler signatures: init(state,width,height), resize(state,width,height), clear(state), cancel(state), down(state,pointer_id,x,y), move(state,pointer_id,x,y), up(state,pointer_id,x,y), touch_cancel(state,pointer_id).\n- All state fields and event/return values are i32; preserve baseline behavior for all relevant i32 inputs besides this repeat-release change.\n- Queries and edits are restricted to the release handler/outputs named above. You may call the query tool, then make one final edit. A trial stops at the first edit attempt or after five model calls. There is no filesystem access; use only the tools.",
+    "temperature": 0.0,
+    "reasoning_effort": "low",
+    "max_tokens": 4096,
+    "stream": false,
+    "tool_choice": "required",
+    "parallel_tool_calls": false,
+    "max_calls_per_trial": 5,
+    "max_total_submissions": 75,
+    "max_request_context_bytes": 32768,
+    "budget_usd": 1.0,
+    "prompt_price_per_token": 2e-08,
+    "completion_price_per_token": 1e-07,
+    "completion_safety_factor": 2,
+    "fee_tax_safety_factor": 2,
+    "conservative_per_call_bound_usd": 0.00294912,
+    "conservative_all_75_calls_bound_usd": 0.221184
+  },
+  "endpoint_snapshot": {
+    "endpoint_count": 62,
+    "provider_name": "Relace",
+    "tag": "relace/prime",
+    "service_tier": "priority",
+    "pricing_prompt_per_token": 2e-08,
+    "pricing_completion_per_token": 1e-07,
+    "pricing_cache_read_per_token": 1.4e-08,
+    "max_completion_tokens": 943718,
+    "context_length": 1048576,
+    "status": 0,
+    "supported_parameters": [
+      "frequency_penalty",
+      "include_reasoning",
+      "logit_bias",
+      "logprobs",
+      "max_tokens",
+      "min_p",
+      "parallel_tool_calls",
+      "presence_penalty",
+      "reasoning",
+      "reasoning_effort",
+      "repetition_penalty",
+      "response_format",
+      "stop",
+      "structured_outputs",
+      "temperature",
+      "tool_choice",
+      "tools",
+      "top_k",
+      "top_logprobs",
+      "top_p"
+    ]
+  },
+  "prompts": {
+    "c": {
+      "system_message_sha256": "3368c10851a6069ada4be0d042807ce3a00281d13d90bb2de50f264255d35c33",
+      "user_message_sha256": "ad9762fdb05eacf467be20984b597fce366f528ed2e0091422c8de5a8b76356c",
+      "tools_sha256": "fc165d6bf659c6286121037984b32faa0c70c09b24fff450add594972f27554f",
+      "tool_names": [
+        "query",
+        "edit"
+      ]
+    },
+    "semantic": {
+      "system_message_sha256": "3368c10851a6069ada4be0d042807ce3a00281d13d90bb2de50f264255d35c33",
+      "user_message_sha256": "ad9762fdb05eacf467be20984b597fce366f528ed2e0091422c8de5a8b76356c",
+      "tools_sha256": "35bc1f34e3c2a1f6fffbc832acff96d21e13790fe3dffeb7f8e4b69b1f85b18b",
+      "tool_names": [
+        "query",
+        "edit"
+      ]
+    },
+    "guarded": {
+      "system_message_sha256": "3368c10851a6069ada4be0d042807ce3a00281d13d90bb2de50f264255d35c33",
+      "user_message_sha256": "ad9762fdb05eacf467be20984b597fce366f528ed2e0091422c8de5a8b76356c",
+      "tools_sha256": "b6bafa63e001de246fd2e8047f05ec5392c92c7cd63271f45a0f5d6b8e593d24",
+      "tool_names": [
+        "query",
+        "edit"
+      ]
+    }
+  },
+  "schedule": [
+    {
+      "trial": 1,
+      "trial_id": "trial-001",
+      "block": 1,
+      "position": 1,
+      "arm": "c"
+    },
+    {
+      "trial": 2,
+      "trial_id": "trial-002",
+      "block": 1,
+      "position": 2,
+      "arm": "semantic"
+    },
+    {
+      "trial": 3,
+      "trial_id": "trial-003",
+      "block": 1,
+      "position": 3,
+      "arm": "guarded"
+    },
+    {
+      "trial": 4,
+      "trial_id": "trial-004",
+      "block": 2,
+      "position": 1,
+      "arm": "semantic"
+    },
+    {
+      "trial": 5,
+      "trial_id": "trial-005",
+      "block": 2,
+      "position": 2,
+      "arm": "guarded"
+    },
+    {
+      "trial": 6,
+      "trial_id": "trial-006",
+      "block": 2,
+      "position": 3,
+      "arm": "c"
+    },
+    {
+      "trial": 7,
+      "trial_id": "trial-007",
+      "block": 3,
+      "position": 1,
+      "arm": "guarded"
+    },
+    {
+      "trial": 8,
+      "trial_id": "trial-008",
+      "block": 3,
+      "position": 2,
+      "arm": "c"
+    },
+    {
+      "trial": 9,
+      "trial_id": "trial-009",
+      "block": 3,
+      "position": 3,
+      "arm": "semantic"
+    },
+    {
+      "trial": 10,
+      "trial_id": "trial-010",
+      "block": 4,
+      "position": 1,
+      "arm": "guarded"
+    },
+    {
+      "trial": 11,
+      "trial_id": "trial-011",
+      "block": 4,
+      "position": 2,
+      "arm": "c"
+    },
+    {
+      "trial": 12,
+      "trial_id": "trial-012",
+      "block": 4,
+      "position": 3,
+      "arm": "semantic"
+    },
+    {
+      "trial": 13,
+      "trial_id": "trial-013",
+      "block": 5,
+      "position": 1,
+      "arm": "semantic"
+    },
+    {
+      "trial": 14,
+      "trial_id": "trial-014",
+      "block": 5,
+      "position": 2,
+      "arm": "guarded"
+    },
+    {
+      "trial": 15,
+      "trial_id": "trial-015",
+      "block": 5,
+      "position": 3,
+      "arm": "c"
+    }
+  ],
+  "conservative_total_bound_usd": 0.221184,
+  "conservative_spent_bound_usd": 0.0884736,
+  "reported_spent_usd": 0.001684348,
+  "attempted_submissions": 30,
+  "aborted": false,
+  "abort_reason": null,
+  "trials": [
+    {
+      "trial": 1,
+      "trial_id": "trial-001",
+      "block": 1,
+      "position": 1,
+      "arm": "c",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "function": "hmi_model_touch_up",
+          "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+          "old_bytes": 118,
+          "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+          "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 1,
+          "started_at": "2026-12-20T19:50:03Z",
+          "latency_seconds": 0.674,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "8d61f1643f4d221609c233cb6334f7dd58459d454da66d73958feeb9b12b0754",
+          "request_bytes": 2966,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 33,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 871,
+              "completion_tokens": 48,
+              "total_tokens": 919,
+              "cost": 2.222e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.222e-05,
+                "upstream_inference_prompt_cost": 1.742e-05,
+                "upstream_inference_completions_cost": 4.8e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 11,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.222e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "function": "hmi_model_touch_up"
+              },
+              "arguments_bytes": 33
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 747,
+              "result_sha256": "db893523fe6123572c4f9c6df151053a1118fde7aec1d29893198d82f8719808"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 2,
+          "started_at": "2026-12-20T19:50:03Z",
+          "latency_seconds": 1.267,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "822783e6b3b2aad92b150335eb286704821cfdecb3c2a58011b550b10618a501",
+          "request_bytes": 4036,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 396,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1192,
+              "completion_tokens": 318,
+              "total_tokens": 1510,
+              "cost": 5.2568e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 5.2568e-05,
+                "upstream_inference_prompt_cost": 2.0768e-05,
+                "upstream_inference_completions_cost": 3.18e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 270,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 5.2568e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "function": "hmi_model_touch_up",
+                "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+                "old_bytes": 118,
+                "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+                "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+              },
+              "arguments_bytes": 396
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 132,
+              "result_sha256": "4c372f954eb977eb083e8e03657ee72122be654836961dd41d575b1c6e72f404"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2063,
+          "completion_tokens": 366,
+          "total_tokens": 2429,
+          "reasoning_tokens": 281,
+          "cached_tokens": 512,
+          "reported_cost_usd": 7.4788e-05,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 318,
+          "total_tokens": 1510,
+          "reasoning_tokens": 270,
+          "cached_tokens": 512,
+          "reported_cost_usd": 5.2568e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 871,
+          "completion_tokens": 48,
+          "total_tokens": 919,
+          "reasoning_tokens": 11,
+          "cached_tokens": 0,
+          "reported_cost_usd": 2.222e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 429,
+        "edit_argument_bytes": 396
+      },
+      "reason": null,
+      "grader": {
+        "kind": "c",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": null,
+        "evaluator_generated_c_mismatches": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 2,
+      "trial_id": "trial-002",
+      "block": 1,
+      "position": 2,
+      "arm": "semantic",
+      "status": "edit_rejected",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": false,
+        "error": "missing or mistyped operand",
+        "arguments": {
+          "handler": "up",
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "changes": {
+            "event": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ]
+              ],
+              -2,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                -1
+              ]
+            ],
+            "selected": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "eq",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ]
+              ],
+              -1,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                "selected"
+              ]
+            ]
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 3,
+          "started_at": "2026-12-20T19:50:04Z",
+          "latency_seconds": 0.628,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "30fbdad5da3a9ea7d7d9d3cda9af19d12192966e7b69f178bb27fef60723dcd1",
+          "request_bytes": 3096,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 45,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 927,
+              "completion_tokens": 78,
+              "total_tokens": 1005,
+              "cost": 2.634e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.634e-05,
+                "upstream_inference_prompt_cost": 1.854e-05,
+                "upstream_inference_completions_cost": 7.8e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 78,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.634e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "handler": "up",
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 45
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 675,
+              "result_sha256": "9cd93a347aadac5ffc0b81cc671bf257856cee9b6030fdd044c28be0416568e5"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 4,
+          "started_at": "2026-12-20T19:50:05Z",
+          "latency_seconds": 4.708,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "6650e93dfa41c2f0fa1093da954864d57db35f806c5ca8640c9851d05a82cef1",
+          "request_bytes": 4217,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 1155,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1241,
+              "completion_tokens": 1315,
+              "total_tokens": 2556,
+              "cost": 0.00015632,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.00015632,
+                "upstream_inference_prompt_cost": 2.482e-05,
+                "upstream_inference_completions_cost": 0.0001315
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1180,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 0.00015632,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "handler": "up",
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "changes": {
+                  "event": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "eq",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ]
+                    ],
+                    -2,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      -1
+                    ]
+                  ],
+                  "selected": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "eq",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ]
+                    ],
+                    -1,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      "selected"
+                    ]
+                  ]
+                }
+              },
+              "arguments_bytes": 1155
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": false,
+              "error": "missing or mistyped operand"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2168,
+          "completion_tokens": 1393,
+          "total_tokens": 3561,
+          "reasoning_tokens": 1258,
+          "cached_tokens": 0,
+          "reported_cost_usd": 0.00018266,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1241,
+          "completion_tokens": 1315,
+          "total_tokens": 2556,
+          "reasoning_tokens": 1180,
+          "cached_tokens": 0,
+          "reported_cost_usd": 0.00015632,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 927,
+          "completion_tokens": 78,
+          "total_tokens": 1005,
+          "reasoning_tokens": 78,
+          "cached_tokens": 0,
+          "reported_cost_usd": 2.634e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 1200,
+        "edit_argument_bytes": 1155
+      },
+      "reason": "missing or mistyped operand",
+      "grader": {
+        "applicable": false,
+        "reason": "edit_rejected"
+      }
+    },
+    {
+      "trial": 3,
+      "trial_id": "trial-003",
+      "block": 1,
+      "position": 3,
+      "arm": "guarded",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "when": [
+            "and",
+            "v7",
+            [
+              "not",
+              "v8"
+            ]
+          ],
+          "assign": {
+            "selected": -1,
+            "event": -2
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 5,
+          "started_at": "2026-12-20T19:50:10Z",
+          "latency_seconds": 1.082,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "cb9adc8785b3a4eba284f16b5d2d8439c4a0fbffdca8987f67bb145a8a0a6b72",
+          "request_bytes": 3253,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 30,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 971,
+              "completion_tokens": 85,
+              "total_tokens": 1056,
+              "cost": 2.792e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.792e-05,
+                "upstream_inference_prompt_cost": 1.942e-05,
+                "upstream_inference_completions_cost": 8.5e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 85,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.792e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 30
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 515,
+              "result_sha256": "d75cb4ab76c32068841e4e2849936da428372463ad2adaa789b2773e38c3b70d"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 6,
+          "started_at": "2026-12-20T19:50:11Z",
+          "latency_seconds": 2.689,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "d5cd081ae67f5573d314c86b93ca69b828f1e6420786cd034e74e5ac72101361",
+          "request_bytes": 4173,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 148,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1249,
+              "completion_tokens": 648,
+              "total_tokens": 1897,
+              "cost": 8.978e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 8.978e-05,
+                "upstream_inference_prompt_cost": 2.498e-05,
+                "upstream_inference_completions_cost": 6.48e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 530,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 8.978e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "when": [
+                  "and",
+                  "v7",
+                  [
+                    "not",
+                    "v8"
+                  ]
+                ],
+                "assign": {
+                  "selected": -1,
+                  "event": -2
+                }
+              },
+              "arguments_bytes": 148
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "301df66525ddee6032d22b189e4bfc74e8f77398a28d253ace1796f98966956e"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2220,
+          "completion_tokens": 733,
+          "total_tokens": 2953,
+          "reasoning_tokens": 615,
+          "cached_tokens": 0,
+          "reported_cost_usd": 0.0001177,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 648,
+          "total_tokens": 1897,
+          "reasoning_tokens": 530,
+          "cached_tokens": 0,
+          "reported_cost_usd": 8.978e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 971,
+          "completion_tokens": 85,
+          "total_tokens": 1056,
+          "reasoning_tokens": 85,
+          "cached_tokens": 0,
+          "reported_cost_usd": 2.792e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 178,
+        "edit_argument_bytes": 148
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 4,
+      "trial_id": "trial-004",
+      "block": 2,
+      "position": 1,
+      "arm": "semantic",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "handler": "up",
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "changes": {
+            "event": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              -2,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                -1
+              ]
+            ],
+            "selected": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              -1,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                "selected"
+              ]
+            ]
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 7,
+          "started_at": "2026-12-20T19:50:14Z",
+          "latency_seconds": 0.832,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "30fbdad5da3a9ea7d7d9d3cda9af19d12192966e7b69f178bb27fef60723dcd1",
+          "request_bytes": 3096,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 45,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 927,
+              "completion_tokens": 78,
+              "total_tokens": 1005,
+              "cost": 2.3268e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.3268e-05,
+                "upstream_inference_prompt_cost": 1.5468e-05,
+                "upstream_inference_completions_cost": 7.8e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 78,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.3268e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "handler": "up",
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 45
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 675,
+              "result_sha256": "9cd93a347aadac5ffc0b81cc671bf257856cee9b6030fdd044c28be0416568e5"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 8,
+          "started_at": "2026-12-20T19:50:15Z",
+          "latency_seconds": 2.444,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "a37100cf26dac265ca2afc5819f9951a6f7e643d0daba2ea2572eff2c76283b2",
+          "request_bytes": 4217,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 1139,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1241,
+              "completion_tokens": 1044,
+              "total_tokens": 2285,
+              "cost": 0.000126148,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.000126148,
+                "upstream_inference_prompt_cost": 2.1748e-05,
+                "upstream_inference_completions_cost": 0.0001044
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 924,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 0.000126148,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "handler": "up",
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "changes": {
+                  "event": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "eq",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    -2,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      -1
+                    ]
+                  ],
+                  "selected": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "eq",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    -1,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      "selected"
+                    ]
+                  ]
+                }
+              },
+              "arguments_bytes": 1139
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "c6a552c052f66b522bb01624127f484ec6964590e502dc066e31807ee592ff15"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2168,
+          "completion_tokens": 1122,
+          "total_tokens": 3290,
+          "reasoning_tokens": 1002,
+          "cached_tokens": 1024,
+          "reported_cost_usd": 0.000149416,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1241,
+          "completion_tokens": 1044,
+          "total_tokens": 2285,
+          "reasoning_tokens": 924,
+          "cached_tokens": 512,
+          "reported_cost_usd": 0.000126148,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 927,
+          "completion_tokens": 78,
+          "total_tokens": 1005,
+          "reasoning_tokens": 78,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.3268e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 1184,
+        "edit_argument_bytes": 1139
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 5,
+      "trial_id": "trial-005",
+      "block": 2,
+      "position": 2,
+      "arm": "guarded",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "when": [
+            "and",
+            "v7",
+            [
+              "not",
+              "v8"
+            ]
+          ],
+          "assign": {
+            "selected": -1,
+            "event": -2
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 9,
+          "started_at": "2026-12-20T19:50:17Z",
+          "latency_seconds": 0.549,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "cb9adc8785b3a4eba284f16b5d2d8439c4a0fbffdca8987f67bb145a8a0a6b72",
+          "request_bytes": 3253,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 30,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 971,
+              "completion_tokens": 74,
+              "total_tokens": 1045,
+              "cost": 2.3748e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.3748e-05,
+                "upstream_inference_prompt_cost": 1.6348e-05,
+                "upstream_inference_completions_cost": 7.4e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 74,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.3748e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 30
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 515,
+              "result_sha256": "d75cb4ab76c32068841e4e2849936da428372463ad2adaa789b2773e38c3b70d"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 10,
+          "started_at": "2026-12-20T19:50:18Z",
+          "latency_seconds": 1.727,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "5ff99ec55de2c52ce4ab5556e086e400e41e079390bda003f6eb5a690d978065",
+          "request_bytes": 4173,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 148,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1249,
+              "completion_tokens": 490,
+              "total_tokens": 1739,
+              "cost": 7.0908e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 7.0908e-05,
+                "upstream_inference_prompt_cost": 2.1908e-05,
+                "upstream_inference_completions_cost": 4.9e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 400,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 7.0908e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "when": [
+                  "and",
+                  "v7",
+                  [
+                    "not",
+                    "v8"
+                  ]
+                ],
+                "assign": {
+                  "selected": -1,
+                  "event": -2
+                }
+              },
+              "arguments_bytes": 148
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "301df66525ddee6032d22b189e4bfc74e8f77398a28d253ace1796f98966956e"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2220,
+          "completion_tokens": 564,
+          "total_tokens": 2784,
+          "reasoning_tokens": 474,
+          "cached_tokens": 1024,
+          "reported_cost_usd": 9.4656e-05,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 490,
+          "total_tokens": 1739,
+          "reasoning_tokens": 400,
+          "cached_tokens": 512,
+          "reported_cost_usd": 7.0908e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 971,
+          "completion_tokens": 74,
+          "total_tokens": 1045,
+          "reasoning_tokens": 74,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.3748e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 178,
+        "edit_argument_bytes": 148
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 6,
+      "trial_id": "trial-006",
+      "block": 2,
+      "position": 3,
+      "arm": "c",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "function": "hmi_model_touch_up",
+          "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+          "old_bytes": 118,
+          "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+          "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 11,
+          "started_at": "2026-12-20T19:50:19Z",
+          "latency_seconds": 0.429,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "8d61f1643f4d221609c233cb6334f7dd58459d454da66d73958feeb9b12b0754",
+          "request_bytes": 2966,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 33,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 871,
+              "completion_tokens": 51,
+              "total_tokens": 922,
+              "cost": 2.252e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.252e-05,
+                "upstream_inference_prompt_cost": 1.742e-05,
+                "upstream_inference_completions_cost": 5.1e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 14,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.252e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "function": "hmi_model_touch_up"
+              },
+              "arguments_bytes": 33
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 747,
+              "result_sha256": "db893523fe6123572c4f9c6df151053a1118fde7aec1d29893198d82f8719808"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 12,
+          "started_at": "2026-12-20T19:50:20Z",
+          "latency_seconds": 1.144,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "6992da2fe38b2dc27e4d3b7af2ca30672c84bd1275242a072522e03318bd21e1",
+          "request_bytes": 4036,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 396,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1192,
+              "completion_tokens": 309,
+              "total_tokens": 1501,
+              "cost": 5.1668e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 5.1668e-05,
+                "upstream_inference_prompt_cost": 2.0768e-05,
+                "upstream_inference_completions_cost": 3.09e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 269,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 5.1668e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "function": "hmi_model_touch_up",
+                "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+                "old_bytes": 118,
+                "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+                "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+              },
+              "arguments_bytes": 396
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 132,
+              "result_sha256": "4c372f954eb977eb083e8e03657ee72122be654836961dd41d575b1c6e72f404"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2063,
+          "completion_tokens": 360,
+          "total_tokens": 2423,
+          "reasoning_tokens": 283,
+          "cached_tokens": 512,
+          "reported_cost_usd": 7.4188e-05,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 309,
+          "total_tokens": 1501,
+          "reasoning_tokens": 269,
+          "cached_tokens": 512,
+          "reported_cost_usd": 5.1668e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 871,
+          "completion_tokens": 51,
+          "total_tokens": 922,
+          "reasoning_tokens": 14,
+          "cached_tokens": 0,
+          "reported_cost_usd": 2.252e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 429,
+        "edit_argument_bytes": 396
+      },
+      "reason": null,
+      "grader": {
+        "kind": "c",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": null,
+        "evaluator_generated_c_mismatches": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 7,
+      "trial_id": "trial-007",
+      "block": 3,
+      "position": 1,
+      "arm": "guarded",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "when": [
+            "and",
+            "v7",
+            [
+              "not",
+              "v8"
+            ]
+          ],
+          "assign": {
+            "selected": -1,
+            "event": -2
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 13,
+          "started_at": "2026-12-20T19:50:21Z",
+          "latency_seconds": 0.722,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "cb9adc8785b3a4eba284f16b5d2d8439c4a0fbffdca8987f67bb145a8a0a6b72",
+          "request_bytes": 3253,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 30,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 971,
+              "completion_tokens": 74,
+              "total_tokens": 1045,
+              "cost": 2.3748e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.3748e-05,
+                "upstream_inference_prompt_cost": 1.6348e-05,
+                "upstream_inference_completions_cost": 7.4e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 74,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.3748e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 30
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 515,
+              "result_sha256": "d75cb4ab76c32068841e4e2849936da428372463ad2adaa789b2773e38c3b70d"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 14,
+          "started_at": "2026-12-20T19:50:22Z",
+          "latency_seconds": 2.46,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "b116ba6896d69a2f631995fb3a2d38a5d8b0a897ef5d0dd6c954acabb5e66cfe",
+          "request_bytes": 4173,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 148,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1249,
+              "completion_tokens": 651,
+              "total_tokens": 1900,
+              "cost": 8.5472e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 8.5472e-05,
+                "upstream_inference_prompt_cost": 2.0372e-05,
+                "upstream_inference_completions_cost": 6.51e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 530,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 8.5472e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "when": [
+                  "and",
+                  "v7",
+                  [
+                    "not",
+                    "v8"
+                  ]
+                ],
+                "assign": {
+                  "selected": -1,
+                  "event": -2
+                }
+              },
+              "arguments_bytes": 148
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "301df66525ddee6032d22b189e4bfc74e8f77398a28d253ace1796f98966956e"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2220,
+          "completion_tokens": 725,
+          "total_tokens": 2945,
+          "reasoning_tokens": 604,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 0.00010922,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 651,
+          "total_tokens": 1900,
+          "reasoning_tokens": 530,
+          "cached_tokens": 768,
+          "reported_cost_usd": 8.5472e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 971,
+          "completion_tokens": 74,
+          "total_tokens": 1045,
+          "reasoning_tokens": 74,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.3748e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 178,
+        "edit_argument_bytes": 148
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 8,
+      "trial_id": "trial-008",
+      "block": 3,
+      "position": 2,
+      "arm": "c",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "function": "hmi_model_touch_up",
+          "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+          "old_bytes": 118,
+          "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+          "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 15,
+          "started_at": "2026-12-20T19:50:24Z",
+          "latency_seconds": 0.467,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "8d61f1643f4d221609c233cb6334f7dd58459d454da66d73958feeb9b12b0754",
+          "request_bytes": 2966,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 33,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 871,
+              "completion_tokens": 51,
+              "total_tokens": 922,
+              "cost": 1.9448e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 1.9448e-05,
+                "upstream_inference_prompt_cost": 1.4348e-05,
+                "upstream_inference_completions_cost": 5.1e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 14,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 1.9448e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "function": "hmi_model_touch_up"
+              },
+              "arguments_bytes": 33
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 747,
+              "result_sha256": "db893523fe6123572c4f9c6df151053a1118fde7aec1d29893198d82f8719808"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 16,
+          "started_at": "2026-12-20T19:50:25Z",
+          "latency_seconds": 1.004,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "1b266304b7d403ca1f42da243e24598747d6ce7e59064219e699957a9483b159",
+          "request_bytes": 4036,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 396,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1192,
+              "completion_tokens": 317,
+              "total_tokens": 1509,
+              "cost": 5.0932e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 5.0932e-05,
+                "upstream_inference_prompt_cost": 1.9232e-05,
+                "upstream_inference_completions_cost": 3.17e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 272,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 5.0932e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "function": "hmi_model_touch_up",
+                "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+                "old_bytes": 118,
+                "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+                "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+              },
+              "arguments_bytes": 396
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 132,
+              "result_sha256": "4c372f954eb977eb083e8e03657ee72122be654836961dd41d575b1c6e72f404"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2063,
+          "completion_tokens": 368,
+          "total_tokens": 2431,
+          "reasoning_tokens": 286,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 7.038e-05,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 317,
+          "total_tokens": 1509,
+          "reasoning_tokens": 272,
+          "cached_tokens": 768,
+          "reported_cost_usd": 5.0932e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 871,
+          "completion_tokens": 51,
+          "total_tokens": 922,
+          "reasoning_tokens": 14,
+          "cached_tokens": 512,
+          "reported_cost_usd": 1.9448e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 429,
+        "edit_argument_bytes": 396
+      },
+      "reason": null,
+      "grader": {
+        "kind": "c",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": null,
+        "evaluator_generated_c_mismatches": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 9,
+      "trial_id": "trial-009",
+      "block": 3,
+      "position": 3,
+      "arm": "semantic",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "handler": "up",
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "changes": {
+            "selected": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              -1,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                "selected"
+              ]
+            ],
+            "event": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              -2,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                -1
+              ]
+            ]
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 17,
+          "started_at": "2026-12-20T19:50:26Z",
+          "latency_seconds": 0.687,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "30fbdad5da3a9ea7d7d9d3cda9af19d12192966e7b69f178bb27fef60723dcd1",
+          "request_bytes": 3096,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 45,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 927,
+              "completion_tokens": 80,
+              "total_tokens": 1007,
+              "cost": 2.3468e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.3468e-05,
+                "upstream_inference_prompt_cost": 1.5468e-05,
+                "upstream_inference_completions_cost": 8e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 80,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.3468e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "handler": "up",
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 45
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 675,
+              "result_sha256": "9cd93a347aadac5ffc0b81cc671bf257856cee9b6030fdd044c28be0416568e5"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 18,
+          "started_at": "2026-12-20T19:50:26Z",
+          "latency_seconds": 2.824,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "4aff0ee69f1582e1dd37e216a60a38ea41b502006c573a6fef351b24a10acb94",
+          "request_bytes": 4217,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 1139,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1241,
+              "completion_tokens": 928,
+              "total_tokens": 2169,
+              "cost": 0.000113012,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.000113012,
+                "upstream_inference_prompt_cost": 2.0212e-05,
+                "upstream_inference_completions_cost": 9.28e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 922,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 0.000113012,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "handler": "up",
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "changes": {
+                  "selected": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "eq",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    -1,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      "selected"
+                    ]
+                  ],
+                  "event": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "eq",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    -2,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      -1
+                    ]
+                  ]
+                }
+              },
+              "arguments_bytes": 1139
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "c6a552c052f66b522bb01624127f484ec6964590e502dc066e31807ee592ff15"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2168,
+          "completion_tokens": 1008,
+          "total_tokens": 3176,
+          "reasoning_tokens": 1002,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 0.00013648,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1241,
+          "completion_tokens": 928,
+          "total_tokens": 2169,
+          "reasoning_tokens": 922,
+          "cached_tokens": 768,
+          "reported_cost_usd": 0.000113012,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 927,
+          "completion_tokens": 80,
+          "total_tokens": 1007,
+          "reasoning_tokens": 80,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.3468e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 1184,
+        "edit_argument_bytes": 1139
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 10,
+      "trial_id": "trial-010",
+      "block": 4,
+      "position": 1,
+      "arm": "guarded",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "when": [
+            "and",
+            "v7",
+            [
+              "not",
+              "v8"
+            ]
+          ],
+          "assign": {
+            "selected": -1,
+            "event": -2
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 19,
+          "started_at": "2026-12-20T19:50:29Z",
+          "latency_seconds": 0.674,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "cb9adc8785b3a4eba284f16b5d2d8439c4a0fbffdca8987f67bb145a8a0a6b72",
+          "request_bytes": 3253,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 30,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 971,
+              "completion_tokens": 85,
+              "total_tokens": 1056,
+              "cost": 2.4848e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.4848e-05,
+                "upstream_inference_prompt_cost": 1.6348e-05,
+                "upstream_inference_completions_cost": 8.5e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 85,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.4848e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 30
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 515,
+              "result_sha256": "d75cb4ab76c32068841e4e2849936da428372463ad2adaa789b2773e38c3b70d"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 20,
+          "started_at": "2026-12-20T19:50:30Z",
+          "latency_seconds": 2.789,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "b31176da9b65000d58bb737cca0a1a80609fb7e78f5fa3f82c4e3ec39bc99e8c",
+          "request_bytes": 4173,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 148,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1249,
+              "completion_tokens": 637,
+              "total_tokens": 1886,
+              "cost": 8.4072e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 8.4072e-05,
+                "upstream_inference_prompt_cost": 2.0372e-05,
+                "upstream_inference_completions_cost": 6.37e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 533,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 8.4072e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "when": [
+                  "and",
+                  "v7",
+                  [
+                    "not",
+                    "v8"
+                  ]
+                ],
+                "assign": {
+                  "selected": -1,
+                  "event": -2
+                }
+              },
+              "arguments_bytes": 148
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "301df66525ddee6032d22b189e4bfc74e8f77398a28d253ace1796f98966956e"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2220,
+          "completion_tokens": 722,
+          "total_tokens": 2942,
+          "reasoning_tokens": 618,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 0.00010892,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 637,
+          "total_tokens": 1886,
+          "reasoning_tokens": 533,
+          "cached_tokens": 768,
+          "reported_cost_usd": 8.4072e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 971,
+          "completion_tokens": 85,
+          "total_tokens": 1056,
+          "reasoning_tokens": 85,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.4848e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 178,
+        "edit_argument_bytes": 148
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 11,
+      "trial_id": "trial-011",
+      "block": 4,
+      "position": 2,
+      "arm": "c",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "function": "hmi_model_touch_up",
+          "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+          "old_bytes": 118,
+          "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+          "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 21,
+          "started_at": "2026-12-20T19:50:33Z",
+          "latency_seconds": 0.456,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "8d61f1643f4d221609c233cb6334f7dd58459d454da66d73958feeb9b12b0754",
+          "request_bytes": 2966,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 33,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 871,
+              "completion_tokens": 51,
+              "total_tokens": 922,
+              "cost": 1.9448e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 1.9448e-05,
+                "upstream_inference_prompt_cost": 1.4348e-05,
+                "upstream_inference_completions_cost": 5.1e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 14,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 1.9448e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "function": "hmi_model_touch_up"
+              },
+              "arguments_bytes": 33
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 747,
+              "result_sha256": "db893523fe6123572c4f9c6df151053a1118fde7aec1d29893198d82f8719808"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 22,
+          "started_at": "2026-12-20T19:50:33Z",
+          "latency_seconds": 1.409,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "c251cf9b66ce7573970814d33058c49ec3b5795db12ee6fc52b42ab21008690d",
+          "request_bytes": 4036,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 396,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1192,
+              "completion_tokens": 399,
+              "total_tokens": 1591,
+              "cost": 5.9132e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 5.9132e-05,
+                "upstream_inference_prompt_cost": 1.9232e-05,
+                "upstream_inference_completions_cost": 3.99e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 269,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 5.9132e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "function": "hmi_model_touch_up",
+                "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+                "old_bytes": 118,
+                "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+                "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = -1;\n    return -2;"
+              },
+              "arguments_bytes": 396
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 132,
+              "result_sha256": "4c372f954eb977eb083e8e03657ee72122be654836961dd41d575b1c6e72f404"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2063,
+          "completion_tokens": 450,
+          "total_tokens": 2513,
+          "reasoning_tokens": 283,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 7.858e-05,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 399,
+          "total_tokens": 1591,
+          "reasoning_tokens": 269,
+          "cached_tokens": 768,
+          "reported_cost_usd": 5.9132e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 871,
+          "completion_tokens": 51,
+          "total_tokens": 922,
+          "reasoning_tokens": 14,
+          "cached_tokens": 512,
+          "reported_cost_usd": 1.9448e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 429,
+        "edit_argument_bytes": 396
+      },
+      "reason": null,
+      "grader": {
+        "kind": "c",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": null,
+        "evaluator_generated_c_mismatches": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 12,
+      "trial_id": "trial-012",
+      "block": 4,
+      "position": 3,
+      "arm": "semantic",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "handler": "up",
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "changes": {
+            "event": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "ne",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              [
+                "hit",
+                "width",
+                "height",
+                "x",
+                "y"
+              ],
+              -2
+            ],
+            "selected": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "ne",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              [
+                "hit",
+                "width",
+                "height",
+                "x",
+                "y"
+              ],
+              -1
+            ]
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 23,
+          "started_at": "2026-12-20T19:50:35Z",
+          "latency_seconds": 0.511,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "30fbdad5da3a9ea7d7d9d3cda9af19d12192966e7b69f178bb27fef60723dcd1",
+          "request_bytes": 3096,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 45,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 927,
+              "completion_tokens": 69,
+              "total_tokens": 996,
+              "cost": 2.2368e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.2368e-05,
+                "upstream_inference_prompt_cost": 1.5468e-05,
+                "upstream_inference_completions_cost": 6.9e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 69,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.2368e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "handler": "up",
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 45
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 675,
+              "result_sha256": "9cd93a347aadac5ffc0b81cc671bf257856cee9b6030fdd044c28be0416568e5"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 24,
+          "started_at": "2026-12-20T19:50:35Z",
+          "latency_seconds": 3.042,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "2808bda38f51ef89305b46a4def23142a07222458a4e3c9b4171545c6dde3559",
+          "request_bytes": 4217,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 661,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1241,
+              "completion_tokens": 958,
+              "total_tokens": 2199,
+              "cost": 0.000116012,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.000116012,
+                "upstream_inference_prompt_cost": 2.0212e-05,
+                "upstream_inference_completions_cost": 9.58e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 924,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 0.000116012,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "handler": "up",
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "changes": {
+                  "event": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "ne",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ],
+                    -2
+                  ],
+                  "selected": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "ne",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ],
+                    -1
+                  ]
+                }
+              },
+              "arguments_bytes": 661
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "a6810d737bfe32e5db5c54e8e135c9738bd6a524afd92f1eccd81f77adc9a521"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2168,
+          "completion_tokens": 1027,
+          "total_tokens": 3195,
+          "reasoning_tokens": 993,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 0.00013838,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1241,
+          "completion_tokens": 958,
+          "total_tokens": 2199,
+          "reasoning_tokens": 924,
+          "cached_tokens": 768,
+          "reported_cost_usd": 0.000116012,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 927,
+          "completion_tokens": 69,
+          "total_tokens": 996,
+          "reasoning_tokens": 69,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.2368e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 706,
+        "edit_argument_bytes": 661
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 1557,
+        "failed_cases": 4212,
+        "pilot_cases": 841,
+        "pilot_passed": 201,
+        "held_out_cases": 4928,
+        "held_out_passed": 1356,
+        "first_counterexample": {
+          "state": {
+            "width": 100,
+            "height": 100,
+            "selected": 0,
+            "active_control": -1,
+            "pointer_id": -1,
+            "touch_active": 0
+          },
+          "action": [
+            "up",
+            1,
+            10,
+            8
+          ],
+          "expected_state": {
+            "width": 100,
+            "height": 100,
+            "selected": 0,
+            "active_control": -1,
+            "pointer_id": -1,
+            "touch_active": 0
+          },
+          "expected_event": -1,
+          "actual_state": {
+            "width": 100,
+            "height": 100,
+            "selected": -1,
+            "active_control": -1,
+            "pointer_id": -1,
+            "touch_active": 0
+          },
+          "actual_event": -2
+        },
+        "evaluator_mismatches": 4212,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": {
+          "state": {
+            "width": 100,
+            "height": 100,
+            "selected": 0,
+            "active_control": -1,
+            "pointer_id": -1,
+            "touch_active": 0
+          },
+          "action": [
+            "up",
+            1,
+            10,
+            8
+          ],
+          "expected_state": {
+            "width": 100,
+            "height": 100,
+            "selected": 0,
+            "active_control": -1,
+            "pointer_id": -1,
+            "touch_active": 0
+          },
+          "expected_event": -1,
+          "actual_state": {
+            "width": 100,
+            "height": 100,
+            "selected": -1,
+            "active_control": -1,
+            "pointer_id": -1,
+            "touch_active": 0
+          },
+          "actual_event": -2
+        },
+        "first_edit_correct": false,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 13,
+      "trial_id": "trial-013",
+      "block": 5,
+      "position": 1,
+      "arm": "semantic",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "handler": "up",
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "changes": {
+            "event": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              -2,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                -1
+              ]
+            ],
+            "selected": [
+              "select",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "touch_active",
+                      0
+                    ],
+                    [
+                      "eq",
+                      "pointer",
+                      "pointer_id"
+                    ]
+                  ],
+                  [
+                    "and",
+                    [
+                      "ne",
+                      "active_control",
+                      -1
+                    ],
+                    [
+                      "eq",
+                      "active_control",
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ]
+                    ]
+                  ]
+                ],
+                [
+                  "eq",
+                  "selected",
+                  [
+                    "hit",
+                    "width",
+                    "height",
+                    "x",
+                    "y"
+                  ]
+                ]
+              ],
+              -1,
+              [
+                "select",
+                [
+                  "and",
+                  [
+                    "and",
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "touch_active",
+                        0
+                      ],
+                      [
+                        "eq",
+                        "pointer",
+                        "pointer_id"
+                      ]
+                    ],
+                    [
+                      "and",
+                      [
+                        "ne",
+                        "active_control",
+                        -1
+                      ],
+                      [
+                        "eq",
+                        "active_control",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "ne",
+                    "selected",
+                    [
+                      "hit",
+                      "width",
+                      "height",
+                      "x",
+                      "y"
+                    ]
+                  ]
+                ],
+                [
+                  "hit",
+                  "width",
+                  "height",
+                  "x",
+                  "y"
+                ],
+                "selected"
+              ]
+            ]
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 25,
+          "started_at": "2026-12-20T19:50:38Z",
+          "latency_seconds": 0.773,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "30fbdad5da3a9ea7d7d9d3cda9af19d12192966e7b69f178bb27fef60723dcd1",
+          "request_bytes": 3096,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 45,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 927,
+              "completion_tokens": 69,
+              "total_tokens": 996,
+              "cost": 2.2368e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.2368e-05,
+                "upstream_inference_prompt_cost": 1.5468e-05,
+                "upstream_inference_completions_cost": 6.9e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 14,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.2368e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "handler": "up",
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 45
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 675,
+              "result_sha256": "9cd93a347aadac5ffc0b81cc671bf257856cee9b6030fdd044c28be0416568e5"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 26,
+          "started_at": "2026-12-20T19:50:39Z",
+          "latency_seconds": 3.884,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "96e88efc69bbae378abbf7c95cd8c76da330ffbc9da1b4e50771bd6307af6f70",
+          "request_bytes": 4217,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 1139,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1241,
+              "completion_tokens": 1337,
+              "total_tokens": 2578,
+              "cost": 0.000153912,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.000153912,
+                "upstream_inference_prompt_cost": 2.0212e-05,
+                "upstream_inference_completions_cost": 0.0001337
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1329,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 0.000153912,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "handler": "up",
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "changes": {
+                  "event": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "eq",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    -2,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      -1
+                    ]
+                  ],
+                  "selected": [
+                    "select",
+                    [
+                      "and",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "touch_active",
+                            0
+                          ],
+                          [
+                            "eq",
+                            "pointer",
+                            "pointer_id"
+                          ]
+                        ],
+                        [
+                          "and",
+                          [
+                            "ne",
+                            "active_control",
+                            -1
+                          ],
+                          [
+                            "eq",
+                            "active_control",
+                            [
+                              "hit",
+                              "width",
+                              "height",
+                              "x",
+                              "y"
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "eq",
+                        "selected",
+                        [
+                          "hit",
+                          "width",
+                          "height",
+                          "x",
+                          "y"
+                        ]
+                      ]
+                    ],
+                    -1,
+                    [
+                      "select",
+                      [
+                        "and",
+                        [
+                          "and",
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "touch_active",
+                              0
+                            ],
+                            [
+                              "eq",
+                              "pointer",
+                              "pointer_id"
+                            ]
+                          ],
+                          [
+                            "and",
+                            [
+                              "ne",
+                              "active_control",
+                              -1
+                            ],
+                            [
+                              "eq",
+                              "active_control",
+                              [
+                                "hit",
+                                "width",
+                                "height",
+                                "x",
+                                "y"
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "ne",
+                          "selected",
+                          [
+                            "hit",
+                            "width",
+                            "height",
+                            "x",
+                            "y"
+                          ]
+                        ]
+                      ],
+                      [
+                        "hit",
+                        "width",
+                        "height",
+                        "x",
+                        "y"
+                      ],
+                      "selected"
+                    ]
+                  ]
+                }
+              },
+              "arguments_bytes": 1139
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "c6a552c052f66b522bb01624127f484ec6964590e502dc066e31807ee592ff15"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2168,
+          "completion_tokens": 1406,
+          "total_tokens": 3574,
+          "reasoning_tokens": 1343,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 0.00017628,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1241,
+          "completion_tokens": 1337,
+          "total_tokens": 2578,
+          "reasoning_tokens": 1329,
+          "cached_tokens": 768,
+          "reported_cost_usd": 0.000153912,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 927,
+          "completion_tokens": 69,
+          "total_tokens": 996,
+          "reasoning_tokens": 14,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.2368e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 1184,
+        "edit_argument_bytes": 1139
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 14,
+      "trial_id": "trial-014",
+      "block": 5,
+      "position": 2,
+      "arm": "guarded",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+          "when": [
+            "and",
+            "v7",
+            [
+              "not",
+              "v8"
+            ]
+          ],
+          "assign": {
+            "selected": -1,
+            "event": -2
+          }
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 27,
+          "started_at": "2026-12-20T19:50:43Z",
+          "latency_seconds": 0.429,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "cb9adc8785b3a4eba284f16b5d2d8439c4a0fbffdca8987f67bb145a8a0a6b72",
+          "request_bytes": 3253,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 30,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 971,
+              "completion_tokens": 85,
+              "total_tokens": 1056,
+              "cost": 2.4848e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 2.4848e-05,
+                "upstream_inference_prompt_cost": 1.6348e-05,
+                "upstream_inference_completions_cost": 8.5e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 85,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 2.4848e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "roots": [
+                  "selected",
+                  "event"
+                ]
+              },
+              "arguments_bytes": 30
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 515,
+              "result_sha256": "d75cb4ab76c32068841e4e2849936da428372463ad2adaa789b2773e38c3b70d"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 28,
+          "started_at": "2026-12-20T19:50:43Z",
+          "latency_seconds": 2.18,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "ab212886bdb60bf6f6a7a5ddb328033c1c111b851d7134e68d50b134504a480e",
+          "request_bytes": 4173,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 148,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1249,
+              "completion_tokens": 601,
+              "total_tokens": 1850,
+              "cost": 8.0472e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 8.0472e-05,
+                "upstream_inference_prompt_cost": 2.0372e-05,
+                "upstream_inference_completions_cost": 6.01e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 527,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 8.0472e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "revision": "2514bced92e1207d974a355566d309f65c3f0a78a50bf7214cbf146ce6d46864",
+                "when": [
+                  "and",
+                  "v7",
+                  [
+                    "not",
+                    "v8"
+                  ]
+                ],
+                "assign": {
+                  "selected": -1,
+                  "event": -2
+                }
+              },
+              "arguments_bytes": 148
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 100,
+              "result_sha256": "301df66525ddee6032d22b189e4bfc74e8f77398a28d253ace1796f98966956e"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2220,
+          "completion_tokens": 686,
+          "total_tokens": 2906,
+          "reasoning_tokens": 612,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 0.00010532,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 601,
+          "total_tokens": 1850,
+          "reasoning_tokens": 527,
+          "cached_tokens": 768,
+          "reported_cost_usd": 8.0472e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 971,
+          "completion_tokens": 85,
+          "total_tokens": 1056,
+          "reasoning_tokens": 85,
+          "cached_tokens": 512,
+          "reported_cost_usd": 2.4848e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 178,
+        "edit_argument_bytes": 148
+      },
+      "reason": null,
+      "grader": {
+        "kind": "graph",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": 0,
+        "evaluator_generated_c_mismatches": 0,
+        "evaluator_first_counterexample": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    },
+    {
+      "trial": 15,
+      "trial_id": "trial-015",
+      "block": 5,
+      "position": 3,
+      "arm": "c",
+      "status": "edit_accepted",
+      "calls_used": 2,
+      "attempted_submissions": 2,
+      "edit": {
+        "attempted": true,
+        "accepted": true,
+        "error": null,
+        "arguments": {
+          "function": "hmi_model_touch_up",
+          "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+          "old_bytes": 118,
+          "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+          "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = HMI_SELECTION_NONE;\n    return -2;"
+        }
+      },
+      "calls": [
+        {
+          "step": 1,
+          "attempt": 29,
+          "started_at": "2026-12-20T19:50:46Z",
+          "latency_seconds": 0.655,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "8d61f1643f4d221609c233cb6334f7dd58459d454da66d73958feeb9b12b0754",
+          "request_bytes": 2966,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": false,
+          "tool_argument_bytes": 33,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 871,
+              "completion_tokens": 51,
+              "total_tokens": 922,
+              "cost": 1.9448e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 512,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 1.9448e-05,
+                "upstream_inference_prompt_cost": 1.4348e-05,
+                "upstream_inference_completions_cost": 5.1e-06
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 14,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 1.9448e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "query",
+              "arguments": {
+                "function": "hmi_model_touch_up"
+              },
+              "arguments_bytes": 33
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 747,
+              "result_sha256": "db893523fe6123572c4f9c6df151053a1118fde7aec1d29893198d82f8719808"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "attempt": 30,
+          "started_at": "2026-12-20T19:50:46Z",
+          "latency_seconds": 1.004,
+          "http_status": 200,
+          "error": null,
+          "request_sha256": "4c4e180af4284400cd2698cbb55aec77579fd0ba09fbaac4cd785d4608d07250",
+          "request_bytes": 4036,
+          "call_bound_usd": 0.00294912,
+          "is_edit_turn": true,
+          "tool_argument_bytes": 412,
+          "response": {
+            "provider": "Relace",
+            "model": "deepseek/deepseek-v4.1-flash-1214",
+            "service_tier": "priority",
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_calls",
+            "usage": {
+              "prompt_tokens": 1192,
+              "completion_tokens": 287,
+              "total_tokens": 1479,
+              "cost": 4.7932e-05,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 768,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 4.7932e-05,
+                "upstream_inference_prompt_cost": 1.9232e-05,
+                "upstream_inference_completions_cost": 2.87e-05
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 267,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            },
+            "reported_cost_usd": 4.7932e-05,
+            "content": null,
+            "content_bytes": 0,
+            "reasoning_present": true
+          },
+          "tool_calls": [
+            {
+              "name": "edit",
+              "arguments": {
+                "function": "hmi_model_touch_up",
+                "revision": "433fec2182544dd9f8ed508ecbb6a7abfcb81bc9b364a5955e2ba2ca1eeb8b04",
+                "old_bytes": 118,
+                "old_sha256": "dcb84b61227d541a1c53d26367fae4d5b76c3421a12f42f55c56988556ad9c93",
+                "new": "    if (m->selected != up_control) {\n        m->selected = up_control;\n        return up_control;\n    }\n    m->selected = HMI_SELECTION_NONE;\n    return -2;"
+              },
+              "arguments_bytes": 412
+            }
+          ],
+          "tool_results": [
+            {
+              "ok": true,
+              "result_bytes": 132,
+              "result_sha256": "147eac5686302ea3f67d82be357c4ee5c815528609932aea5d0b6afe46f0277b"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "all_turns": {
+          "prompt_tokens": 2063,
+          "completion_tokens": 338,
+          "total_tokens": 2401,
+          "reasoning_tokens": 281,
+          "cached_tokens": 1280,
+          "reported_cost_usd": 6.738e-05,
+          "missing_fields": [],
+          "calls": 2
+        },
+        "edit_turn": {
+          "prompt_tokens": 1192,
+          "completion_tokens": 287,
+          "total_tokens": 1479,
+          "reasoning_tokens": 267,
+          "cached_tokens": 768,
+          "reported_cost_usd": 4.7932e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "non_edit_turns": {
+          "prompt_tokens": 871,
+          "completion_tokens": 51,
+          "total_tokens": 922,
+          "reasoning_tokens": 14,
+          "cached_tokens": 512,
+          "reported_cost_usd": 1.9448e-05,
+          "missing_fields": [],
+          "calls": 1
+        },
+        "tool_argument_bytes": 445,
+        "edit_argument_bytes": 412
+      },
+      "reason": null,
+      "grader": {
+        "kind": "c",
+        "compiled": true,
+        "compile_diagnostic": "",
+        "run_returncode": 0,
+        "run_timed_out": false,
+        "runtime_error": null,
+        "total_cases": 5769,
+        "passed_cases": 5769,
+        "failed_cases": 0,
+        "pilot_cases": 841,
+        "pilot_passed": 841,
+        "held_out_cases": 4928,
+        "held_out_passed": 4928,
+        "first_counterexample": null,
+        "evaluator_mismatches": null,
+        "evaluator_generated_c_mismatches": null,
+        "first_edit_correct": true,
+        "applicable": true
+      }
+    }
+  ],
+  "graded_at": "2026-12-20T19:51:01Z",
+  "grading_summary": {
+    "reference_blobs": {
+      "hmi_model.h": "01fbd09d22dae3468568f92d38c981dea79afce0",
+      "hmi_model.c": "ae47b2cb23071899b5ca421c4ecc8489a61c4745"
+    },
+    "total_cases_per_trial": 5769,
+    "pilot_cases_per_trial": 841,
+    "held_out_cases_per_trial": 4928,
+    "aggregation_verification": {
+      "verified": true,
+      "trials_checked": 15,
+      "calls_checked": 30,
+      "reported_cost_total_usd": 0.001684348
+    }
+  },
+  "reporting_notes": [
+    "Per-call provider usage fields are verbatim; per-trial totals are summed from the nested per-call response usage and verified against raw calls before grading (aggregation_verification verified).",
+    "Assistant visible content was null for every call (tool-call turns only); hidden reasoning text, raw provider envelopes, credentials and reference source files are not published."
+  ]
+}

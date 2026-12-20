@@ -150,7 +150,7 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-repeat-report.md) — pinned 25-request repeat | Pre-registered five blocks with endpoint pinned to Relace `relace/prime` (`priority`, fallbacks off) and common `max_tokens` 4096: 25/25 attempted, 20/25 passed 256/256, all five `word64-hex` attempts truncated empty after 4,096 reasoning tokens. Reported cost USD 0.00384736 (conservative bound USD 0.0433998). Separate from the unpinned pilot and not pooled with it. |
 | 2026-12-20 | [Experiment 003](experiments/003-query-edit/README.md) — selective AI query/edit interface | Offline prototype: 9 functions, 152 graph nodes; a bounded query exposes 12 nodes; tool allocates IDs and atomically validates root edits. Graph evaluator and generated C agree with the archived C oracle and the hypothetical repeat-tap change (48,841 geometry inputs, 640 release combinations per version, 10,000 seeded transitions). Scoped C control also passes. Authored trace: 1,307 vs 1,109 payload bytes (graph vs C), not tokens; no new model calls. |
 | 2026-12-20 | [Experiment 005](experiments/005-comparison/2026-12-20-live-report.md) — scoped C, graph and semantic live trials | Owner-approved, pre-registered 15-trial run (5 blocks × 3 arms) with `deepseek/deepseek-v4.1-flash-1214` pinned to Relace `relace/prime`, tool calling, 4096-token output limit and 32 KiB request bound: 15/15 first edits accepted and passed 5,769/5,769 differential cases (841 pilot + 4,928 held-out), 52/75 submissions used, provider-reported cost USD 0.002800984 (conservative bound USD 0.221184), zero failures. Unchanged baseline fails 28/5,769. Model edits were compiled and executed only inside an isolated `bwrap` sandbox. |
-| 2026-12-20 | [Experiment 006](experiments/006-compact/README.md) — conditional updates | Offline fixture passed 5,769 regression cases in both evaluator and generated C. Nine rejected edits. Live comparison pending. |
+| 2026-12-20 | [Experiment 006](experiments/006-compact/2026-12-20-live-report.md) — guarded conditional updates vs semantic and C | Pre-registered 15-trial live run (5 blocks × 3 arms, seed 1904197957) with `deepseek/deepseek-v4.1-flash-1214` pinned to Relace `relace/prime`, query+single-edit tools and 4096-token limit: `c` 5/5 and `guarded` 5/5 first-edit correct (all 5,769/5,769 cases each); `semantic` 3/5 correct, retaining one rejected malformed edit and one accepted edit failing 4,212/5,769 cases. 30/75 submissions used; provider-reported cost USD 0.001684348 (all-75 bound USD 0.221184). All-turn completion-token medians: C 366, guarded 722, semantic 1,122; guarded edit arguments 148 bytes vs semantic median 1,139. Descriptive single-task n=5 results; guarded vocabulary is deliberately narrower. |
 | Next | Larger and independent AI trials | Extend the scoped-interface comparison to larger programs, multiple held-out tasks and stronger untrusted-code/device boundaries; single-task n=5 results are not evidence of general representation superiority. |
 
 ### Roadmap
@@ -215,6 +215,12 @@ All 15 trials reached an accepted first edit and passed 5,769/5,769 cases each (
 
 **[Read the Experiment 005 report and data](experiments/005-comparison/README.md).**
 
+### 006 — Guarded conditional updates vs semantic and C
+
+The guarded prototype exports shared expressions under view-local names and allows one guard over queried boolean predicates to atomically override literal outputs `selected` and/or `event`, retaining the old output when false. A pre-registered 15-trial live comparison (five trials per arm, fresh contexts, identical repeat-release task and explicit target, 4096 max completion tokens, pinned `relace/prime`) compared guarded, semantic and C query+single-edit tools with isolated 5,769-case grading. C and guarded each passed 5/5 first edits with all 5,769/5,769 cases; semantic passed 3/5, with one malformed edit rejected and one accepted edit failing 4,212/5,769 cases. All failures were retained. Provider-reported all-turn completion-token medians were 366 (C), 722 (guarded) and 1,122 (semantic); edit-argument payloads were 148 bytes (guarded) versus a semantic median of 1,139 bytes, while all prompt/tool/history costs are included in the token accounting. These are descriptive single-task n=5 results; guarded edits have deliberately narrower expressiveness than the general semantic editor.
+
+**[Read the Experiment 006 report and data](experiments/006-compact/2026-12-20-live-report.md).**
+
 ## Repository
 
 - [Original Le_1_Pro repository and project history](https://github.com/lbarjak/Le_1_Pro)
@@ -223,6 +229,7 @@ All 15 trials reached an accepted first edit and passed 5,769/5,769 cases each (
 - [Experiment 002](experiments/002-ai-edit/README.md)
 - [Experiment 003](experiments/003-query-edit/README.md)
 - [Experiment 005](experiments/005-comparison/README.md)
+- [Experiment 006](experiments/006-compact/README.md)
 - [Agent working rules](AGENTS.md)
 
 There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
