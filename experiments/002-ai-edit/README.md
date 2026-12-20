@@ -1,7 +1,7 @@
 # Experiment 002 — AI program editing: preparation and grading
 
 **Date:** 2026-12-20  
-**Status:** Offline harness tested. One independent five-request live pilot executed on 2026-12-20 (n=1 per arm); see the [pilot report](2026-12-20-pilot-report.md).
+**Status:** Offline harness tested. Two independent live cohorts executed on 2026-12-20: a five-request pilot (n=1 per arm) and a pinned 25-request repeat (n=5 per arm); see the [pilot report](2026-12-20-pilot-report.md) and [repeat report](2026-12-20-repeat-report.md).
 
 ## Why this follows Experiment 001
 
@@ -72,6 +72,20 @@ The first owner-approved live pilot used `deepseek/deepseek-v4.1-flash-1214` thr
 | `numeric-patch` | 256/256 | 702 (660) | 0.00057245 |
 
 Total provider-reported cost was USD 0.00148206 across five attempted requests; the conservative pre-request bound was USD 0.0834271, below the USD 1.00 ceiling. OpenRouter routed the requests across four upstream providers, which is an uncontrolled confound. This is a feasibility pilot with n=1 per arm, not statistical evidence of representation superiority. See the [dated pilot report](2026-12-20-pilot-report.md) and [sanitized results](2026-12-20-pilot-results.json) for exact settings, hashes, response text, usage and grader output.
+
+## Pinned 25-request repeat (2026-12-20)
+
+A second owner-approved cohort pre-registered five randomized blocks of all five arms (seed `159331553`; run ID `67f3600f69e73f82`) using the same exact model with `max_tokens` raised from 2048 to **4096** and the upstream endpoint pinned by request routing to `relace/prime` (`provider: Relace`, `service_tier: priority`, fallbacks disabled). All 25 requests completed with matching model/provider/tier verification and no transport errors.
+
+| Arm (5 attempts each) | First-attempt pass | Truncated empty responses | Median total tokens | Median latency (s) | Reported cost USD (sum) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `c` | 5/5 (256/256 each) | 0 | 574 | 1.065 | 0.000136 |
+| `object-json` | 5/5 (256/256 each) | 0 | 1,301 | 2.345 | 0.000375256 |
+| `numeric-rows` | 5/5 (256/256 each) | 0 | 1,574 | 4.150 | 0.000565456 |
+| `numeric-patch` | 5/5 (256/256 each) | 0 | 1,909 | 6.076 | 0.000664692 |
+| `word64-hex` | 0/5 (0/256 each) | 5 | 4,737 | 14.485 | 0.002105956 |
+
+The pre-registered conservative bound for all 25 requests was USD 0.0433998; provider-reported cost totalled USD 0.00384736. Raising the common output limit to 4096 did not produce any visible `word64-hex` answer: every hex attempt spent all 4,096 completion tokens on reported reasoning and returned `content: null` with `finish_reason: length`. Among successful arms, the 72-byte numeric-patch response had the highest median total tokens and latency, while the 133-byte C expression had the lowest; response/storage size did not imply lower model interaction cost. Some responses reported `completion_tokens == reasoning_tokens` despite nonempty content, so hidden-reasoning token counts cannot be inferred by subtraction. This cohort is not pooled with the 2048-token, unpinned pilot; n=5 on one small task remains descriptive, not statistical superiority evidence. See the [repeat report](2026-12-20-repeat-report.md), [pre-registration](2026-12-20-repeat-preregistration.json) and [sanitized per-attempt results](2026-12-20-repeat-results.json).
 
 ## Model trial protocol
 

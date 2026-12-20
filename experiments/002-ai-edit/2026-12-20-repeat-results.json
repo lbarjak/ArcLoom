@@ -1,0 +1,1868 @@
+{
+  "schema": "arcloom-experiment-002-cohort-results-v1",
+  "run_id": "67f3600f69e73f82",
+  "started_at": "2026-12-20T18:48:25Z",
+  "completed_at": "2026-12-20T18:50:47Z",
+  "settings": {
+    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider_routing": {
+      "order": [
+        "relace/prime"
+      ],
+      "allow_fallbacks": false
+    },
+    "pinned_endpoint_slug": "relace/prime",
+    "expected_provider": "Relace",
+    "expected_service_tier": "priority",
+    "system_message": "Follow the user's task and output contract.",
+    "max_tokens": 4096,
+    "temperature": 0.0,
+    "reasoning_effort": "low",
+    "stream": false,
+    "tools": [],
+    "blocks": 5,
+    "order_seed": 159331553,
+    "budget_usd": 1.0,
+    "prompt_price_per_token": 2e-08,
+    "completion_price_per_token": 1e-07,
+    "completion_safety_factor": 2,
+    "fee_tax_safety_factor": 2,
+    "framing_token_allowance": 512
+  },
+  "schedule_seed": 159331553,
+  "conservative_total_bound_usd": 0.0433998,
+  "conservative_spent_bound_usd": 0.0433998,
+  "reported_spent_usd": 0.00384736,
+  "attempted_count": 25,
+  "completed_count": 25,
+  "aborted": false,
+  "abort_reason": null,
+  "records": [
+    {
+      "attempt": 1,
+      "block": 1,
+      "position": 1,
+      "arm": "numeric-rows",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+      "prompt_utf8_bytes": 1825,
+      "started_at": "2026-12-20T18:48:25Z",
+      "latency_seconds": 3.885,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+        "prompt_utf8_bytes": 1825,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00173188
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "1 14\n0 0 0\n1 0 1\n2 0 2\n3 0 3\n4 0 4\n5 1 -1\n6 2 2 5\n7 3 2 3\n8 2 3 4\n9 4 0 1\n10 4 6 7\n11 4 9 10\n12 1 -2\n13 5 8 3 12\n14 5 11 13 5",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 885,
+          "total_tokens": 1452,
+          "cost": 9.984e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 9.984e-05,
+            "upstream_inference_prompt_cost": 1.134e-05,
+            "upstream_inference_completions_cost": 8.85e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 792,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 9.984e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 2,
+      "block": 1,
+      "position": 2,
+      "arm": "numeric-patch",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+      "prompt_utf8_bytes": 2037,
+      "started_at": "2026-12-20T18:48:29Z",
+      "latency_seconds": 4.143,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+        "prompt_utf8_bytes": 2037,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174036
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"set\":[[12,1,-2],[13,5,8,3,12],[14,5,11,13,5]],\"delete\":[],\"result\":14}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 889,
+          "total_tokens": 1505,
+          "cost": 0.00010122,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00010122,
+            "upstream_inference_prompt_cost": 1.232e-05,
+            "upstream_inference_completions_cost": 8.89e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 889,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.00010122
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 3,
+      "block": 1,
+      "position": 3,
+      "arm": "c",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+      "prompt_utf8_bytes": 1344,
+      "started_at": "2026-12-20T18:48:33Z",
+      "latency_seconds": 1.065,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+        "prompt_utf8_bytes": 1344,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00171264
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "touch_active && pointer_matches && down_control != -1 && down_control == up_control ? (up_control != selected ? up_control : -2) : -1",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 229,
+          "total_tokens": 591,
+          "cost": 3.014e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 3.014e-05,
+            "upstream_inference_prompt_cost": 7.24e-06,
+            "upstream_inference_completions_cost": 2.29e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 229,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 3.014e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 4,
+      "block": 1,
+      "position": 4,
+      "arm": "word64-hex",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+      "prompt_utf8_bytes": 2206,
+      "started_at": "2026-12-20T18:48:34Z",
+      "latency_seconds": 15.469,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+        "prompt_utf8_bytes": 2206,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174712
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": null,
+        "refusal": null,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 4096,
+          "total_tokens": 4737,
+          "cost": 0.00042242,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00042242,
+            "upstream_inference_prompt_cost": 1.282e-05,
+            "upstream_inference_completions_cost": 0.0004096
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4096,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.00042242
+      },
+      "grader": {
+        "compiled": false,
+        "cases": 0,
+        "passed": 0,
+        "diagnostic": "empty or oversized answer"
+      }
+    },
+    {
+      "attempt": 5,
+      "block": 1,
+      "position": 5,
+      "arm": "object-json",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+      "prompt_utf8_bytes": 2227,
+      "started_at": "2026-12-20T18:48:49Z",
+      "latency_seconds": 2.601,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+        "prompt_utf8_bytes": 2227,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174796
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"version\":1,\"result\":14,\"nodes\":[{\"id\":0,\"op\":\"param\",\"args\":[0]},{\"id\":1,\"op\":\"param\",\"args\":[1]},{\"id\":2,\"op\":\"param\",\"args\":[2]},{\"id\":3,\"op\":\"param\",\"args\":[3]},{\"id\":4,\"op\":\"param\",\"args\":[4]},{\"id\":5,\"op\":\"const\",\"args\":[-1]},{\"id\":6,\"op\":\"ne\",\"args\":[2,5]},{\"id\":7,\"op\":\"eq\",\"args\":[2,3]},{\"id\":8,\"op\":\"ne\",\"args\":[3,4]},{\"id\":9,\"op\":\"and\",\"args\":[0,1]},{\"id\":10,\"op\":\"and\",\"args\":[6,7]},{\"id\":11,\"op\":\"and\",\"args\":[9,10]},{\"id\":12,\"op\":\"const\",\"args\":[-2]},{\"id\":13,\"op\":\"select\",\"args\":[8,3,12]},{\"id\":14,\"op\":\"select\",\"args\":[11,13,5]}]}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 676,
+          "completion_tokens": 663,
+          "total_tokens": 1339,
+          "cost": 7.982e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.982e-05,
+            "upstream_inference_prompt_cost": 1.352e-05,
+            "upstream_inference_completions_cost": 6.63e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 526,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 7.982e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 6,
+      "block": 2,
+      "position": 1,
+      "arm": "numeric-rows",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+      "prompt_utf8_bytes": 1825,
+      "started_at": "2026-12-20T18:48:52Z",
+      "latency_seconds": 3.984,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+        "prompt_utf8_bytes": 1825,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00173188
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "1 14\n0 0 0\n1 0 1\n2 0 2\n3 0 3\n4 0 4\n5 1 -1\n6 2 2 5\n7 3 2 3\n8 2 3 4\n9 4 0 1\n10 4 6 7\n11 4 9 10\n12 1 -2\n13 5 8 3 12\n14 5 11 13 5",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 1125,
+          "total_tokens": 1692,
+          "cost": 0.000122304,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000122304,
+            "upstream_inference_prompt_cost": 9.804e-06,
+            "upstream_inference_completions_cost": 0.0001125
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1054,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000122304
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 7,
+      "block": 2,
+      "position": 2,
+      "arm": "word64-hex",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+      "prompt_utf8_bytes": 2206,
+      "started_at": "2026-12-20T18:48:56Z",
+      "latency_seconds": 14.081,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+        "prompt_utf8_bytes": 2206,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174712
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": null,
+        "refusal": null,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 4096,
+          "total_tokens": 4737,
+          "cost": 0.000420884,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000420884,
+            "upstream_inference_prompt_cost": 1.1284e-05,
+            "upstream_inference_completions_cost": 0.0004096
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4096,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000420884
+      },
+      "grader": {
+        "compiled": false,
+        "cases": 0,
+        "passed": 0,
+        "diagnostic": "empty or oversized answer"
+      }
+    },
+    {
+      "attempt": 8,
+      "block": 2,
+      "position": 3,
+      "arm": "c",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+      "prompt_utf8_bytes": 1344,
+      "started_at": "2026-12-20T18:49:10Z",
+      "latency_seconds": 1.09,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+        "prompt_utf8_bytes": 1344,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00171264
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "touch_active && pointer_matches && down_control != -1 && down_control == up_control ? (up_control != selected ? up_control : -2) : -1",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 225,
+          "total_tokens": 587,
+          "cost": 2.974e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 2.974e-05,
+            "upstream_inference_prompt_cost": 7.24e-06,
+            "upstream_inference_completions_cost": 2.25e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 225,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 2.974e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 9,
+      "block": 2,
+      "position": 4,
+      "arm": "numeric-patch",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+      "prompt_utf8_bytes": 2037,
+      "started_at": "2026-12-20T18:49:11Z",
+      "latency_seconds": 5.571,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+        "prompt_utf8_bytes": 2037,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174036
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"set\":[[12,1,-2],[13,5,8,3,12],[14,5,11,13,5]],\"delete\":[],\"result\":14}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 1293,
+          "total_tokens": 1909,
+          "cost": 0.00014162,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00014162,
+            "upstream_inference_prompt_cost": 1.232e-05,
+            "upstream_inference_completions_cost": 0.0001293
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1293,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.00014162
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 10,
+      "block": 2,
+      "position": 5,
+      "arm": "object-json",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+      "prompt_utf8_bytes": 2227,
+      "started_at": "2026-12-20T18:49:17Z",
+      "latency_seconds": 2.345,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+        "prompt_utf8_bytes": 2227,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174796
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"version\":1,\"result\":15,\"nodes\":[{\"id\":0,\"op\":\"param\",\"args\":[0]},{\"id\":1,\"op\":\"param\",\"args\":[1]},{\"id\":2,\"op\":\"param\",\"args\":[2]},{\"id\":3,\"op\":\"param\",\"args\":[3]},{\"id\":4,\"op\":\"param\",\"args\":[4]},{\"id\":5,\"op\":\"const\",\"args\":[-1]},{\"id\":6,\"op\":\"ne\",\"args\":[2,5]},{\"id\":7,\"op\":\"eq\",\"args\":[2,3]},{\"id\":9,\"op\":\"and\",\"args\":[0,1]},{\"id\":10,\"op\":\"and\",\"args\":[6,7]},{\"id\":11,\"op\":\"and\",\"args\":[9,10]},{\"id\":12,\"op\":\"const\",\"args\":[-2]},{\"id\":13,\"op\":\"ne\",\"args\":[3,4]},{\"id\":14,\"op\":\"select\",\"args\":[13,3,12]},{\"id\":15,\"op\":\"select\",\"args\":[11,14,5]}]}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 676,
+          "completion_tokens": 625,
+          "total_tokens": 1301,
+          "cost": 7.4484e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.4484e-05,
+            "upstream_inference_prompt_cost": 1.1984e-05,
+            "upstream_inference_completions_cost": 6.25e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 398,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 7.4484e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 11,
+      "block": 3,
+      "position": 1,
+      "arm": "c",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+      "prompt_utf8_bytes": 1344,
+      "started_at": "2026-12-20T18:49:19Z",
+      "latency_seconds": 0.948,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+        "prompt_utf8_bytes": 1344,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00171264
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "touch_active && pointer_matches && down_control != -1 && down_control == up_control ? (up_control != selected ? up_control : -2) : -1",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 185,
+          "total_tokens": 547,
+          "cost": 2.574e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 2.574e-05,
+            "upstream_inference_prompt_cost": 7.24e-06,
+            "upstream_inference_completions_cost": 1.85e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 185,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 2.574e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 12,
+      "block": 3,
+      "position": 2,
+      "arm": "word64-hex",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+      "prompt_utf8_bytes": 2206,
+      "started_at": "2026-12-20T18:49:20Z",
+      "latency_seconds": 14.536,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+        "prompt_utf8_bytes": 2206,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174712
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": null,
+        "refusal": null,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 4096,
+          "total_tokens": 4737,
+          "cost": 0.000420884,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000420884,
+            "upstream_inference_prompt_cost": 1.1284e-05,
+            "upstream_inference_completions_cost": 0.0004096
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4096,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000420884
+      },
+      "grader": {
+        "compiled": false,
+        "cases": 0,
+        "passed": 0,
+        "diagnostic": "empty or oversized answer"
+      }
+    },
+    {
+      "attempt": 13,
+      "block": 3,
+      "position": 3,
+      "arm": "numeric-patch",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+      "prompt_utf8_bytes": 2037,
+      "started_at": "2026-12-20T18:49:35Z",
+      "latency_seconds": 6.974,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+        "prompt_utf8_bytes": 2037,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174036
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"set\":[[12,1,-2],[13,5,8,3,12],[14,5,11,13,5]],\"delete\":[],\"result\":14}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 1339,
+          "total_tokens": 1955,
+          "cost": 0.000144684,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000144684,
+            "upstream_inference_prompt_cost": 1.0784e-05,
+            "upstream_inference_completions_cost": 0.0001339
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1314,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000144684
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 14,
+      "block": 3,
+      "position": 4,
+      "arm": "numeric-rows",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+      "prompt_utf8_bytes": 1825,
+      "started_at": "2026-12-20T18:49:42Z",
+      "latency_seconds": 4.15,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+        "prompt_utf8_bytes": 1825,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00173188
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "1 14\n0 0 0\n1 0 1\n2 0 2\n3 0 3\n4 0 4\n5 1 -1\n6 2 2 5\n7 3 2 3\n8 2 3 4\n9 4 0 1\n10 4 6 7\n11 4 9 10\n12 1 -2\n13 5 8 3 12\n14 5 11 13 5",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 1007,
+          "total_tokens": 1574,
+          "cost": 0.000110504,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000110504,
+            "upstream_inference_prompt_cost": 9.804e-06,
+            "upstream_inference_completions_cost": 0.0001007
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 921,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000110504
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 15,
+      "block": 3,
+      "position": 5,
+      "arm": "object-json",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+      "prompt_utf8_bytes": 2227,
+      "started_at": "2026-12-20T18:49:46Z",
+      "latency_seconds": 2.924,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+        "prompt_utf8_bytes": 2227,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174796
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"version\":1,\"result\":14,\"nodes\":[{\"id\":0,\"op\":\"param\",\"args\":[0]},{\"id\":1,\"op\":\"param\",\"args\":[1]},{\"id\":2,\"op\":\"param\",\"args\":[2]},{\"id\":3,\"op\":\"param\",\"args\":[3]},{\"id\":4,\"op\":\"param\",\"args\":[4]},{\"id\":5,\"op\":\"const\",\"args\":[-1]},{\"id\":6,\"op\":\"ne\",\"args\":[2,5]},{\"id\":7,\"op\":\"eq\",\"args\":[2,3]},{\"id\":8,\"op\":\"ne\",\"args\":[3,4]},{\"id\":9,\"op\":\"and\",\"args\":[0,1]},{\"id\":10,\"op\":\"and\",\"args\":[6,7]},{\"id\":11,\"op\":\"and\",\"args\":[9,10]},{\"id\":12,\"op\":\"const\",\"args\":[-2]},{\"id\":13,\"op\":\"select\",\"args\":[8,3,12]},{\"id\":14,\"op\":\"select\",\"args\":[11,13,5]}]}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 676,
+          "completion_tokens": 660,
+          "total_tokens": 1336,
+          "cost": 7.7984e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.7984e-05,
+            "upstream_inference_prompt_cost": 1.1984e-05,
+            "upstream_inference_completions_cost": 6.6e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 541,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 7.7984e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 16,
+      "block": 4,
+      "position": 1,
+      "arm": "c",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+      "prompt_utf8_bytes": 1344,
+      "started_at": "2026-12-20T18:49:49Z",
+      "latency_seconds": 1.175,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+        "prompt_utf8_bytes": 1344,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00171264
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "touch_active && pointer_matches && down_control != -1 && down_control == up_control ? (up_control != selected ? up_control : -2) : -1",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 212,
+          "total_tokens": 574,
+          "cost": 2.844e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 2.844e-05,
+            "upstream_inference_prompt_cost": 7.24e-06,
+            "upstream_inference_completions_cost": 2.12e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 212,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 2.844e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 17,
+      "block": 4,
+      "position": 2,
+      "arm": "numeric-rows",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+      "prompt_utf8_bytes": 1825,
+      "started_at": "2026-12-20T18:49:50Z",
+      "latency_seconds": 6.274,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+        "prompt_utf8_bytes": 1825,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00173188
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "1 14\n0 0 0\n1 0 1\n2 0 2\n3 0 3\n4 0 4\n5 1 -1\n6 2 2 5\n7 3 2 3\n8 2 3 4\n9 4 0 1\n10 4 6 7\n11 4 9 10\n12 1 -2\n13 5 8 3 12\n14 5 11 13 5",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 994,
+          "total_tokens": 1561,
+          "cost": 0.000109204,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000109204,
+            "upstream_inference_prompt_cost": 9.804e-06,
+            "upstream_inference_completions_cost": 9.94e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 918,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000109204
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 18,
+      "block": 4,
+      "position": 3,
+      "arm": "word64-hex",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+      "prompt_utf8_bytes": 2206,
+      "started_at": "2026-12-20T18:49:56Z",
+      "latency_seconds": 14.485,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+        "prompt_utf8_bytes": 2206,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174712
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": null,
+        "refusal": null,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 4096,
+          "total_tokens": 4737,
+          "cost": 0.000420884,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000420884,
+            "upstream_inference_prompt_cost": 1.1284e-05,
+            "upstream_inference_completions_cost": 0.0004096
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4096,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000420884
+      },
+      "grader": {
+        "compiled": false,
+        "cases": 0,
+        "passed": 0,
+        "diagnostic": "empty or oversized answer"
+      }
+    },
+    {
+      "attempt": 19,
+      "block": 4,
+      "position": 4,
+      "arm": "object-json",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+      "prompt_utf8_bytes": 2227,
+      "started_at": "2026-12-20T18:50:11Z",
+      "latency_seconds": 2.314,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+        "prompt_utf8_bytes": 2227,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174796
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"version\":1,\"result\":14,\"nodes\":[{\"id\":0,\"op\":\"param\",\"args\":[0]},{\"id\":1,\"op\":\"param\",\"args\":[1]},{\"id\":2,\"op\":\"param\",\"args\":[2]},{\"id\":3,\"op\":\"param\",\"args\":[3]},{\"id\":4,\"op\":\"param\",\"args\":[4]},{\"id\":5,\"op\":\"const\",\"args\":[-1]},{\"id\":6,\"op\":\"const\",\"args\":[-2]},{\"id\":7,\"op\":\"ne\",\"args\":[2,5]},{\"id\":8,\"op\":\"eq\",\"args\":[2,3]},{\"id\":9,\"op\":\"and\",\"args\":[0,1]},{\"id\":10,\"op\":\"and\",\"args\":[7,8]},{\"id\":11,\"op\":\"and\",\"args\":[9,10]},{\"id\":12,\"op\":\"eq\",\"args\":[3,4]},{\"id\":13,\"op\":\"select\",\"args\":[12,6,3]},{\"id\":14,\"op\":\"select\",\"args\":[11,13,5]}]}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 676,
+          "completion_tokens": 617,
+          "total_tokens": 1293,
+          "cost": 7.3684e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 7.3684e-05,
+            "upstream_inference_prompt_cost": 1.1984e-05,
+            "upstream_inference_completions_cost": 6.17e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 400,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 7.3684e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 20,
+      "block": 4,
+      "position": 5,
+      "arm": "numeric-patch",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+      "prompt_utf8_bytes": 2037,
+      "started_at": "2026-12-20T18:50:13Z",
+      "latency_seconds": 6.167,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+        "prompt_utf8_bytes": 2037,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174036
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"set\":[[12,1,-2],[13,5,8,3,12],[14,5,11,13,5]],\"delete\":[],\"result\":14}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 1396,
+          "total_tokens": 2012,
+          "cost": 0.000150384,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000150384,
+            "upstream_inference_prompt_cost": 1.0784e-05,
+            "upstream_inference_completions_cost": 0.0001396
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1396,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000150384
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 21,
+      "block": 5,
+      "position": 1,
+      "arm": "object-json",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+      "prompt_utf8_bytes": 2227,
+      "started_at": "2026-12-20T18:50:19Z",
+      "latency_seconds": 2.321,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "2a5ea898cb7227cb682da82b1101a791478bafba907fd8a1f884356d79f09165",
+        "prompt_utf8_bytes": 2227,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174796
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"version\":1,\"result\":14,\"nodes\":[{\"id\":0,\"op\":\"param\",\"args\":[0]},{\"id\":1,\"op\":\"param\",\"args\":[1]},{\"id\":2,\"op\":\"param\",\"args\":[2]},{\"id\":3,\"op\":\"param\",\"args\":[3]},{\"id\":4,\"op\":\"param\",\"args\":[4]},{\"id\":5,\"op\":\"const\",\"args\":[-1]},{\"id\":6,\"op\":\"ne\",\"args\":[2,5]},{\"id\":7,\"op\":\"eq\",\"args\":[2,3]},{\"id\":8,\"op\":\"eq\",\"args\":[3,4]},{\"id\":9,\"op\":\"and\",\"args\":[0,1]},{\"id\":10,\"op\":\"and\",\"args\":[6,7]},{\"id\":11,\"op\":\"and\",\"args\":[9,10]},{\"id\":12,\"op\":\"const\",\"args\":[-2]},{\"id\":13,\"op\":\"select\",\"args\":[8,12,3]},{\"id\":14,\"op\":\"select\",\"args\":[11,13,5]}]}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 676,
+          "completion_tokens": 573,
+          "total_tokens": 1249,
+          "cost": 6.9284e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 6.9284e-05,
+            "upstream_inference_prompt_cost": 1.1984e-05,
+            "upstream_inference_completions_cost": 5.73e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 396,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 6.9284e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 22,
+      "block": 5,
+      "position": 2,
+      "arm": "word64-hex",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+      "prompt_utf8_bytes": 2206,
+      "started_at": "2026-12-20T18:50:21Z",
+      "latency_seconds": 13.996,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "082246c2bfe053e632fa17160050884d1d00fce9c38e43113dd1c0c2286a283c",
+        "prompt_utf8_bytes": 2206,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174712
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": null,
+        "refusal": null,
+        "finish_reason": "length",
+        "native_finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 4096,
+          "total_tokens": 4737,
+          "cost": 0.000420884,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000420884,
+            "upstream_inference_prompt_cost": 1.1284e-05,
+            "upstream_inference_completions_cost": 0.0004096
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 4096,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000420884
+      },
+      "grader": {
+        "compiled": false,
+        "cases": 0,
+        "passed": 0,
+        "diagnostic": "empty or oversized answer"
+      }
+    },
+    {
+      "attempt": 23,
+      "block": 5,
+      "position": 3,
+      "arm": "c",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+      "prompt_utf8_bytes": 1344,
+      "started_at": "2026-12-20T18:50:35Z",
+      "latency_seconds": 0.973,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "40ec420187a95b9ade8aeaf24e138347ca495d4a98e5ec8661133f546cc40cea",
+        "prompt_utf8_bytes": 1344,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00171264
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "touch_active && pointer_matches && down_control != -1 && down_control == up_control ? (up_control != selected ? up_control : -2) : -1",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 147,
+          "total_tokens": 509,
+          "cost": 2.194e-05,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 2.194e-05,
+            "upstream_inference_prompt_cost": 7.24e-06,
+            "upstream_inference_completions_cost": 1.47e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 143,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 2.194e-05
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 24,
+      "block": 5,
+      "position": 4,
+      "arm": "numeric-patch",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+      "prompt_utf8_bytes": 2037,
+      "started_at": "2026-12-20T18:50:36Z",
+      "latency_seconds": 6.076,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "80cc49019852b64ce1432921f8b9d5f35d712128981579d87e2f73a44f5fbdce",
+        "prompt_utf8_bytes": 2037,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00174036
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "{\"set\":[[12,1,-2],[13,5,8,3,12],[14,5,11,13,5]],\"delete\":[],\"result\":14}",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 1160,
+          "total_tokens": 1776,
+          "cost": 0.000126784,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000126784,
+            "upstream_inference_prompt_cost": 1.0784e-05,
+            "upstream_inference_completions_cost": 0.000116
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1160,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000126784
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    },
+    {
+      "attempt": 25,
+      "block": 5,
+      "position": 5,
+      "arm": "numeric-rows",
+      "attempted": true,
+      "status": "completed",
+      "reason": null,
+      "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+      "prompt_utf8_bytes": 1825,
+      "started_at": "2026-12-20T18:50:42Z",
+      "latency_seconds": 4.509,
+      "http_status": 200,
+      "request": {
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "provider_routing": {
+          "order": [
+            "relace/prime"
+          ],
+          "allow_fallbacks": false
+        },
+        "system_message": "Follow the user's task and output contract.",
+        "prompt_sha256": "4c7412380bdb59e32a6d59c3deeae38113450c27c97faf5ae207dce1b00d18f0",
+        "prompt_utf8_bytes": 1825,
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "reasoning_effort": "low",
+        "stream": false,
+        "tools": [],
+        "conservative_cost_bound_usd": 0.00173188
+      },
+      "response": {
+        "provider": "Relace",
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        "service_tier": "priority",
+        "content": "1 14\n0 0 0\n1 0 1\n2 0 2\n3 0 3\n4 0 4\n5 1 -1\n6 2 2 5\n7 3 2 3\n8 2 3 4\n9 4 0 1\n10 4 6 7\n11 4 9 10\n12 1 -2\n13 5 8 3 12\n14 5 11 13 5",
+        "refusal": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 1138,
+          "total_tokens": 1705,
+          "cost": 0.000123604,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000123604,
+            "upstream_inference_prompt_cost": 9.804e-06,
+            "upstream_inference_completions_cost": 0.0001138
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1054,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "reasoning_present": true,
+        "reported_cost_usd": 0.000123604
+      },
+      "grader": {
+        "compiled": true,
+        "cases": 256,
+        "passed": 256,
+        "first_counterexample": null
+      }
+    }
+  ]
+}

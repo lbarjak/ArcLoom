@@ -147,7 +147,8 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | Experiment 001 — 64-bit extension | 121 bytes with all i32 constants and a 14-bit node-ID field; 1,024-node synthetic graph round trip; all seven encodings passed the original reference comparisons. |
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/README.md) — AI edit pilot | Prepared five controlled interaction arms and a deterministic grader. All five authored fixtures passed 256/256; unchanged responses failed the three new cases. |
 | 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-pilot-report.md) — first live pilot | n=1 per arm with `deepseek/deepseek-v4.1-flash-1214` via OpenRouter: 5/5 requests attempted, 4 arms passed 256/256, `word64-hex` returned empty content after exhausting the 2,048-token limit in reasoning. Reported cost USD 0.00148206; upstream provider routing varied. |
-| Next | Repeated independent AI trials | Measure actual model token costs, first-attempt correctness and repair effort with fixed serving conditions before choosing a representation. |
+| 2026-12-20 | [Experiment 002](experiments/002-ai-edit/2026-12-20-repeat-report.md) — pinned 25-request repeat | Pre-registered five blocks with endpoint pinned to Relace `relace/prime` (`priority`, fallbacks off) and common `max_tokens` 4096: 25/25 attempted, 20/25 passed 256/256, all five `word64-hex` attempts truncated empty after 4,096 reasoning tokens. Reported cost USD 0.00384736 (conservative bound USD 0.0433998). Separate from the unpinned pilot and not pooled with it. |
+| Next | Repeated independent AI trials | Measure actual model token costs, first-attempt correctness and repair effort with fixed serving conditions on larger tasks before choosing a representation. |
 
 ### Roadmap
 
@@ -195,7 +196,7 @@ The targeted graph patch fixture required only 72 answer bytes versus 133 for th
 
 **[Read Experiment 002 and its reproducible preparation/grading instructions](experiments/002-ai-edit/README.md).**
 
-The next step is independent model trials with a fixed model, fresh contexts, recorded settings and actual token usage. No model invocations, AI-token measurements or AI-programming-efficiency claims have been made yet.
+Two independent live cohorts have since been run with recorded settings, prompt hashes and provider-reported token usage: the five-request pilot and the pinned 25-request repeat (five attempts per arm). Both used one model and one small hypothetical edit task; neither establishes general AI-programming efficiency or representation superiority, and the cohorts differ in serving control and output limit, so they are not pooled. The repeat confirmed that compact storage/response size did not imply lower model token cost or reliable completion, with one graph interface truncated empty at the fixed output limit.
 
 ## Repository
 
