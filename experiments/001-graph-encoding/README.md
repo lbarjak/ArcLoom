@@ -125,6 +125,8 @@ Without the directory, the reference comparison is explicitly skipped (evaluator
 
 ## Next experiment: AI interaction
 
+[Experiment 002](../002-ai-edit/README.md) now contains the prepared and self-tested interaction prompts and grading harness. Independent model trials and actual token measurements remain pending.
+
 Representation storage cost and model interaction cost are separate research questions. A model sees tokens, not raw storage bytes. A compact binary encoding might be excellent for disk storage but a poor direct editing protocol. A token-efficient representation might also be unnecessarily expensive for random-access graph queries.
 
 The next experiment should use the same graph, the same functional change request, and the same model configuration for each candidate interface. Compare:
