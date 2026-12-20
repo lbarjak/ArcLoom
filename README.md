@@ -17,7 +17,7 @@ C offers portability, predictable resource use, native performance and direct ac
 
 ArcLoom will investigate whether it is possible to retain the practical advantages of C while making semantic relationships, constraints, state transitions and machine-checkable evidence explicit.
 
-The language should serve AI **and** remain inspectable by humans. Humans define goals, constraints and acceptance criteria; agents create and modify programs; deterministic tools validate and compile them.
+**The program graph is designed exclusively for machine use.** Human readability is not an objective or a constraint on its representation. Humans define goals, constraints and acceptance criteria; agents create and modify the graph; deterministic tools validate and compile it to C. Humans can review the generated C source rather than learning to read the graph.
 
 | Principle | Intended benefit |
 | --- | --- |
@@ -27,7 +27,8 @@ The language should serve AI **and** remain inspectable by humans. Humans define
 | Deterministic tooling | Repeatable validation, diagnostics, compilation and testing |
 | Native interoperation | A practical path to existing C libraries, operating systems and devices |
 | Minimal runtime | No mandatory VM, garbage collector, AI service or network connection |
-| AI-first editing | Fine-grained, reviewable graph changes instead of whole-file regeneration |
+| AI-first editing | Fine-grained, machine-verifiable graph changes instead of whole-file regeneration |
+| Human review | Deterministically generated, readable C source; no human-readable ArcLoom syntax required |
 
 These are design goals, not implemented guarantees. The graph format, syntax, semantics and compiler interfaces remain open for discussion and testing.
 
@@ -37,7 +38,7 @@ These are design goals, not implemented guarantees. The graph format, syntax, se
 flowchart TD
     HUMAN["Human · requirements & acceptance tests"]
     AI["AI agent · generation & graph edits"]
-    TEXT["Human-readable projection"]
+    CSRC["Generated C source · human review"]
     GRAPH["Canonical typed program graph"]
     CHECK["Deterministic validator · types · contracts · effects"]
     COMP["Compiler / C17 backend"]
@@ -47,17 +48,20 @@ flowchart TD
     HUMAN --> AI
     HUMAN --> TEST
     AI --> GRAPH
-    TEXT <--> GRAPH
     GRAPH --> CHECK
     CHECK --> COMP
-    COMP --> CC
+    COMP --> CSRC
+    CSRC --> CC
+    CSRC --> HUMAN
     CC --> RUN
     RUN --> TEST
     CHECK --> TEST
     TEST --> AI
 ```
 
-C17 is the proposed first backend: generated C can be inspected, tested and compiled through mature native toolchains. It is an intermediate artifact, not the intended authoring language. Other backends are possible later; none is committed to at this stage.
+**Generating C is a core requirement.** C17 is the proposed first target standard. Generated C must preserve the graph's defined semantics, be reproducible, compilable and sufficiently readable for human inspection. It is not the authoring source: the graph remains canonical, and changes must be made there rather than by editing generated C.
+
+The graph encoding, data layout and editing protocol can be optimized entirely for correctness, machine processing and AI efficiency; they need not resemble a human-readable language. No separate human-oriented ArcLoom syntax or editor is required. Token cost and machine processing cost are different metrics, so competing representations must be evaluated rather than assuming a compact byte encoding also minimizes AI tokens.
 
 ## First real target: Le 1 Pro
 
