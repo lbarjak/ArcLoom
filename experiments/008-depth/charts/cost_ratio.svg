@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-label="Relative API cost: guarded / C">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="55" y="34" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="#172b46">Relative API cost: guarded / C</text>
+<text x="55" y="58" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">Ratio of median trial costs. Below 1 favors guarded; above 1 favors C.</text>
+<text x="95" y="92" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#172b46">Repeat release · one handler</text>
+<line x1="136.56" y1="108" x2="136.56" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="136.56" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">1</text>
+<line x1="252.49" y1="108" x2="252.49" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="252.49" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">2</text>
+<line x1="368.43" y1="108" x2="368.43" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="368.43" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">4</text>
+<line x1="484.36" y1="108" x2="484.36" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="484.36" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">8</text>
+<line x1="95" y1="393.00" x2="525" y2="393.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="397.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">0.5</text>
+<line x1="95" y1="336.00" x2="525" y2="336.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="340.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">0.855</text>
+<line x1="95" y1="279.00" x2="525" y2="279.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="283.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.21</text>
+<line x1="95" y1="222.00" x2="525" y2="222.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="226.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.57</text>
+<line x1="95" y1="165.00" x2="525" y2="165.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="169.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.92</text>
+<line x1="95" y1="108.00" x2="525" y2="108.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="112.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">2.28</text>
+<line x1="95" y1="312.77" x2="525" y2="312.77" stroke="#596579" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="136.56,206.47 252.49,141.20 368.43,223.44 484.36,281.24" fill="none" stroke="#007b70" stroke-width="3"/>
+<circle cx="136.56" cy="206.47" r="5" fill="#007b70"/>
+<circle cx="252.49" cy="141.20" r="5" fill="#007b70"/>
+<circle cx="368.43" cy="223.44" r="5" fill="#007b70"/>
+<circle cx="484.36" cy="281.24" r="5" fill="#007b70"/>
+<text x="620" y="92" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#172b46">Invalidation · two handlers</text>
+<line x1="661.56" y1="108" x2="661.56" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="661.56" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">1</text>
+<line x1="777.49" y1="108" x2="777.49" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="777.49" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">2</text>
+<line x1="893.43" y1="108" x2="893.43" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="893.43" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">4</text>
+<line x1="1009.36" y1="108" x2="1009.36" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="1009.36" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">8</text>
+<line x1="620" y1="393.00" x2="1050" y2="393.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="397.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">0.5</text>
+<line x1="620" y1="336.00" x2="1050" y2="336.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="340.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">0.757</text>
+<line x1="620" y1="279.00" x2="1050" y2="279.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="283.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.01</text>
+<line x1="620" y1="222.00" x2="1050" y2="222.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="226.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.27</text>
+<line x1="620" y1="165.00" x2="1050" y2="165.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="169.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.53</text>
+<line x1="620" y1="108.00" x2="1050" y2="108.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="112.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.78</text>
+<line x1="620" y1="282.03" x2="1050" y2="282.03" stroke="#596579" stroke-width="1.8" stroke-dasharray="7 5"/>
+<polyline points="661.56,227.01 777.49,257.02 893.43,237.38 1009.36,144.00" fill="none" stroke="#007b70" stroke-width="3"/>
+<circle cx="661.56" cy="227.01" r="5" fill="#007b70"/>
+<circle cx="777.49" cy="257.02" r="5" fill="#007b70"/>
+<circle cx="893.43" cy="237.38" r="5" fill="#007b70"/>
+<circle cx="1009.36" cy="144.00" r="5" fill="#007b70"/>
+<text x="55" y="460" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">Routing path depth in hops · log scale</text>
+<line x1="780" y1="455" x2="804" y2="455" stroke="#596579" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="810" y="459" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#172b46">Equal cost</text>
+<line x1="930" y1="455" x2="954" y2="455" stroke="#007b70" stroke-width="2.5"/>
+<text x="960" y="459" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#172b46">Guarded / C</text>
+</svg>

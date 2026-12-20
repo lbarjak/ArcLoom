@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-label="API latency (s) per trial">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="55" y="34" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="#172b46">API latency (s) per trial</text>
+<text x="55" y="58" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">Median of five trials per point, including failed edits. All calls combined within each trial.</text>
+<text x="95" y="92" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#172b46">Repeat release · one handler</text>
+<line x1="136.56" y1="108" x2="136.56" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="136.56" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">1</text>
+<line x1="252.49" y1="108" x2="252.49" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="252.49" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">2</text>
+<line x1="368.43" y1="108" x2="368.43" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="368.43" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">4</text>
+<line x1="484.36" y1="108" x2="484.36" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="484.36" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">8</text>
+<line x1="95" y1="393.00" x2="525" y2="393.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="397.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">0</text>
+<line x1="95" y1="336.00" x2="525" y2="336.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="340.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">1.55</text>
+<line x1="95" y1="279.00" x2="525" y2="279.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="283.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">3.09</text>
+<line x1="95" y1="222.00" x2="525" y2="222.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="226.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">4.64</text>
+<line x1="95" y1="165.00" x2="525" y2="165.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="169.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">6.19</text>
+<line x1="95" y1="108.00" x2="525" y2="108.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="87" y="112.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">7.73</text>
+<polyline points="136.56,287.21 252.49,287.18 368.43,237.80 484.36,215.91" fill="none" stroke="#195ca9" stroke-width="2.5"/>
+<circle cx="136.56" cy="287.21" r="4.5" fill="#195ca9"/>
+<circle cx="252.49" cy="287.18" r="4.5" fill="#195ca9"/>
+<circle cx="368.43" cy="237.80" r="4.5" fill="#195ca9"/>
+<circle cx="484.36" cy="215.91" r="4.5" fill="#195ca9"/>
+<polyline points="136.56,180.65 252.49,140.41 368.43,138.54 484.36,143.22" fill="none" stroke="#b84913" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="136.56" cy="180.65" r="4.5" fill="#b84913"/>
+<circle cx="252.49" cy="140.41" r="4.5" fill="#b84913"/>
+<circle cx="368.43" cy="138.54" r="4.5" fill="#b84913"/>
+<circle cx="484.36" cy="143.22" r="4.5" fill="#b84913"/>
+<text x="620" y="92" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#172b46">Invalidation · two handlers</text>
+<line x1="661.56" y1="108" x2="661.56" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="661.56" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">1</text>
+<line x1="777.49" y1="108" x2="777.49" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="777.49" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">2</text>
+<line x1="893.43" y1="108" x2="893.43" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="893.43" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">4</text>
+<line x1="1009.36" y1="108" x2="1009.36" y2="393" stroke="#dbe3eb" stroke-width="1"/>
+<text x="1009.36" y="413" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">8</text>
+<line x1="620" y1="393.00" x2="1050" y2="393.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="397.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">0</text>
+<line x1="620" y1="336.00" x2="1050" y2="336.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="340.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">2.04</text>
+<line x1="620" y1="279.00" x2="1050" y2="279.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="283.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">4.09</text>
+<line x1="620" y1="222.00" x2="1050" y2="222.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="226.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">6.13</text>
+<line x1="620" y1="165.00" x2="1050" y2="165.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="169.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">8.18</text>
+<line x1="620" y1="108.00" x2="1050" y2="108.00" stroke="#dbe3eb" stroke-width="1"/>
+<text x="612" y="112.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#45566a">10.2</text>
+<polyline points="661.56,240.98 777.49,283.41 893.43,262.65 1009.36,245.33" fill="none" stroke="#195ca9" stroke-width="2.5"/>
+<circle cx="661.56" cy="240.98" r="4.5" fill="#195ca9"/>
+<circle cx="777.49" cy="283.41" r="4.5" fill="#195ca9"/>
+<circle cx="893.43" cy="262.65" r="4.5" fill="#195ca9"/>
+<circle cx="1009.36" cy="245.33" r="4.5" fill="#195ca9"/>
+<polyline points="661.56,206.72 777.49,236.47 893.43,224.20 1009.36,138.54" fill="none" stroke="#b84913" stroke-width="2.5" stroke-dasharray="7 5"/>
+<circle cx="661.56" cy="206.72" r="4.5" fill="#b84913"/>
+<circle cx="777.49" cy="236.47" r="4.5" fill="#b84913"/>
+<circle cx="893.43" cy="224.20" r="4.5" fill="#b84913"/>
+<circle cx="1009.36" cy="138.54" r="4.5" fill="#b84913"/>
+<text x="55" y="460" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#45566a">Routing path depth in hops · log scale</text>
+<line x1="780" y1="455" x2="804" y2="455" stroke="#195ca9" stroke-width="2.5"/>
+<text x="810" y="459" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#172b46">C</text>
+<line x1="930" y1="455" x2="954" y2="455" stroke="#b84913" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="960" y="459" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#172b46">ArcLoom guarded</text>
+</svg>
