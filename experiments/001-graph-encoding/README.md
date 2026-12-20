@@ -1,4 +1,4 @@
-# Experiment 001 — Six encodings for one typed graph
+# Experiment 001 — Seven encodings for one typed graph
 
 **Date:** 2026-12-20  
 **Status:** Initial host experiment plus fixed-record extension completed; no production representation selected.
@@ -27,18 +27,20 @@ Tested with Python 3.12.16 and GCC 14.2.0 on a Linux host. The test generates C1
 | Fixed-width fields, variable-length binary records | 171 | PASS | Identical |
 | Fixed 17-byte binary records | 247 | PASS | Identical |
 | Fixed 32-bit words (restricted domain) | 65 | PASS | Identical |
+| Fixed 64-bit words (full i32 constants, 14-bit node IDs) | 121 | PASS | Identical |
 
 In the initial four-format comparison, numeric rows were 77.5% smaller than object JSON for this graph. The original 171-byte binary format uses fixed-width identifiers and operands, but a variable record length depending on arity. It is not a fixed-instruction-width format.
 
-The follow-up discussion compared this to the uniform instruction length used in many RISC instruction sets. We added two genuinely fixed-record encodings to test the idea. The compact 32-bit word was 43.0% smaller than numeric rows; the full-width record was larger than the original variable-record binary format. Compactness depends on both record size and representational limits.
+The follow-up discussion compared this to the uniform instruction length used in many RISC instruction sets. We added two genuinely fixed-record encodings to test the idea. The compact 32-bit word was 43.0% smaller than numeric rows; the full-width record was larger than the original variable-record binary format. Compactness depends on both record size and representational limits. A subsequent 64-bit word test yielded 121 bytes with a substantially larger node-ID domain and the entire i32 constant domain.
 
 The measurement is exact serialized payload bytes. The common external instruction vocabulary, ABI, decoder definitions, compiler, and schema metadata shared by all formats are excluded. There is no pretty-print whitespace in JSON or trailing newline in the measured rows; no compression is applied. These lengths are not token counts.
 
-- Exact graph round trips and deterministic re-encoding: 6/6.
-- Identical generated C: 6/6.
-- Rejected malformed graphs (invalid result, duplicate ID, operand type mismatch, forward/undefined reference): 24/24 combinations of format and case.
+- Exact graph round trips and deterministic re-encoding: 7/7.
+- Identical generated C: 7/7.
+- Rejected malformed graphs (invalid result, duplicate ID, operand type mismatch, forward/undefined reference): 28/28 combinations of format and case.
 - Additional fixed-record tests passed: direct record addressing, exact length, truncated/trailing data, invalid opcodes, nonzero unused fields, signed-immediate boundaries, and explicit node-ID boundaries. Out-of-domain values are rejected, not silently truncated.
-- Finite input combinations: 256 (two Boolean inputs and three controls with four values each). All six evaluator paths, the compiled generated C event, and the original C model's emitted event agreed for all inputs. The original C model's resulting selection was also checked against the event's expected effect.
+- Finite input combinations: 256 (two Boolean inputs and three controls with four values each). All seven evaluator paths, the compiled generated C event, and the original C model's emitted event agreed for all inputs. The original C model's resulting selection was also checked against the event's expected effect.
+- A separate 1,024-node synthetic graph round-tripped exactly with the 64-bit format, was rejected by the compact 32-bit format, and matched the original graph on two evaluator smoke cases. It was not compiled to C or tested on hardware; this is a capacity check, not a second application workload.
 - No Android device, ADB, APK, root, or LVGL execution was involved.
 
 The finite input domain was exhaustively enumerated for this specific projected decision. Inactive combinations include some otherwise unreachable model states. The experiment does not cover hit geometry, clearing the active gesture, the entire event handler, frame code or application lifecycle. It is not a formal proof.
@@ -72,6 +74,30 @@ Unused operands are zero. This preserves the complete field domain of the origin
 For the constant opcode, the three operand slots are interpreted together as a signed 24-bit immediate. Other operations retain three 8-bit operand slots; unused slots must be zero. Every record occupies exactly four bytes regardless of operation or arity. The 14-node graph requires **9 + 14 × 4 = 65 bytes**.
 
 This compact form is deliberately restricted: up to eight opcode values, explicit node IDs 0–31 (at most 32 distinct nodes), and signed immediate constants from -8,388,608 through 8,388,607. It cannot encode the full original i32 constant domain or arbitrary node IDs. Larger values, larger graphs and operations with additional operands would need an extended encoding or an external table. The full-width record is retained as the comparison that does not impose these narrower limits.
+
+### Expanded RISC-inspired word (64 bits)
+
+The next variation allocates the bits evenly to explicit identity and each of the three references while reserving a larger opcode space.
+
+| Field | Width |
+| --- | ---: |
+| Opcode | 8 bits |
+| Explicit node ID | 14 bits |
+| Operand A | 14 bits |
+| Operand B | 14 bits |
+| Operand C | 14 bits |
+
+The constant opcode uses the combined 42-bit payload as a signed immediate, but the validator continues to enforce the existing i32 semantic range. Nonconstant operations use three unsigned 14-bit slots with canonical zero padding. Out-of-domain constants, IDs and malformed records are rejected, not truncated. The size of the original graph is **9 + 14 × 8 = 121 bytes**.
+
+| Property | 32-bit word | 64-bit word |
+| --- | ---: | ---: |
+| Addressable opcode values | 8 | 256 |
+| Distinct explicit node IDs | 32 | 16,384 |
+| All signed i32 constants | No | Yes |
+| Record bytes | 4 | 8 |
+| 14-node graph including header | 65 | 121 |
+
+The 64-bit decoder round-tripped both i32 endpoints and explicit node ID 16,383, and rejected IDs or constants outside their permitted domains. The 1,024-node synthetic graph extends the original graph with identity selections to exercise actual node capacity. Only the original 14-node graph underwent the compiled-C/reference comparison. Six operation types are implemented in this experiment; the larger opcode field represents available encoding space, not additional implemented language features.
 
 Given the common header and fixed record size, the offset of record index i is header size + i × record size. This is direct **record-position** addressing, not necessarily direct node-ID addressing; sparse node IDs still require a mapping. The experiment establishes compactness for this graph and the tested constraints, not a production ISA or a demonstrated improvement in model token usage, edit reliability or execution speed.
 
