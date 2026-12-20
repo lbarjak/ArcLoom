@@ -151,7 +151,7 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 003](experiments/003-query-edit/README.md) — selective AI query/edit interface | Offline prototype: 9 functions, 152 graph nodes; a bounded query exposes 12 nodes; tool allocates IDs and atomically validates root edits. Graph evaluator and generated C agree with the archived C oracle and the hypothetical repeat-tap change (48,841 geometry inputs, 640 release combinations per version, 10,000 seeded transitions). Scoped C control also passes. Authored trace: 1,307 vs 1,109 payload bytes (graph vs C), not tokens; no new model calls. |
 | 2026-12-20 | [Experiment 005](experiments/005-comparison/2026-12-20-live-report.md) — scoped C, graph and semantic live trials | Owner-approved, pre-registered 15-trial run (5 blocks × 3 arms) with `deepseek/deepseek-v4.1-flash-1214` pinned to Relace `relace/prime`, tool calling, 4096-token output limit and 32 KiB request bound: 15/15 first edits accepted and passed 5,769/5,769 differential cases (841 pilot + 4,928 held-out), 52/75 submissions used, provider-reported cost USD 0.002800984 (conservative bound USD 0.221184), zero failures. Unchanged baseline fails 28/5,769. Model edits were compiled and executed only inside an isolated `bwrap` sandbox. |
 | 2026-12-20 | [Experiment 006](experiments/006-compact/2026-12-20-live-report.md) — guarded conditional updates vs semantic and C | Pre-registered 15-trial live run (5 blocks × 3 arms, seed 1904197957) with `deepseek/deepseek-v4.1-flash-1214` pinned to Relace `relace/prime`, query+single-edit tools and 4096-token limit: `c` 5/5 and `guarded` 5/5 first-edit correct (all 5,769/5,769 cases each); `semantic` 3/5 correct, retaining one rejected malformed edit and one accepted edit failing 4,212/5,769 cases. 30/75 submissions used; provider-reported cost USD 0.001684348 (all-75 bound USD 0.221184). All-turn completion-token medians: C 366, guarded 722, semantic 1,122; guarded edit arguments 148 bytes vs semantic median 1,139. Descriptive single-task n=5 results; guarded vocabulary is deliberately narrower. |
-| 2026-12-20 | [Experiment 007](experiments/007-scaling/README.md) — module discovery | 16 offline fixture cells passed across four synthetic workspace sizes and two tasks. Local dependencies stay fixed. Live comparison pending. |
+| 2026-12-20 | [Experiment 007](experiments/007-scaling/2026-12-20-live-report.md) — module discovery and edit cost | Pre-registered 80-trial live cohort (4 sizes × 2 tasks × 2 arms × 5 blocks, seed 70731, exact `scaling.schedule()`), exact `relace/prime` pin, 2048 max completion tokens, 24,576-byte context cap: 285/480 submissions used, provider-reported USD 0.016457064 (all-480 bound USD 0.8650752). C 40/40 first-edit correct; guarded 37/40 (three length-truncated `no_edit` failures retained); all 77 accepted edits passed every case (6,951 `repeat`, 7,487 `invalidate`). Paired guarded completion tokens were higher in every block; cautious total-token crossover by task. Fixed-target discovery overhead only; not pooled with 006. |
 | Next | Larger and independent AI trials | Extend the scoped-interface comparison to larger programs, multiple held-out tasks and stronger untrusted-code/device boundaries; single-task n=5 results are not evidence of general representation superiority. |
 
 ### Roadmap
@@ -222,6 +222,12 @@ The guarded prototype exports shared expressions under view-local names and allo
 
 **[Read the Experiment 006 report and data](experiments/006-compact/2026-12-20-live-report.md).**
 
+### 007 — Module discovery and edit cost
+
+The scaling cohort placed a fixed target module `panel00` among 1, 3, 10 or 33 independent HMI modules (catalog lengths 20–628 compact JSON bytes) under two behavior tasks. Five randomized blocks of all 16 cells (80 trials, seed 70731) compared C exact-substring edits against guarded predicate/literal updates, with identical catalog, task, panel00 and ABI context for paired arms. All 80 trials were attempted with 285/480 submissions and provider-reported cost USD 0.016457064 against a pre-registered all-480 conservative bound of USD 0.8650752. C passed 40/40 first edits; guarded passed 37/40, retaining three length-truncated `no_edit` failures; all 77 accepted edits passed all 6,951 `repeat` or 7,487 `invalidate` cases. Guarded used more completion tokens than C in every paired block, but smaller edit arguments, and total-token medians showed a cautious task-dependent crossover (`guarded` lower for `invalidate`, higher for `repeat`). The fixed target and independent modules measure catalog/discovery overhead only, not dependency depth or linked compilation; results are descriptive and not pooled with Experiment 006.
+
+**[Read the Experiment 007 report and data](experiments/007-scaling/2026-12-20-live-report.md).**
+
 ## Repository
 
 - [Original Le_1_Pro repository and project history](https://github.com/lbarjak/Le_1_Pro)
@@ -231,6 +237,7 @@ The guarded prototype exports shared expressions under view-local names and allo
 - [Experiment 003](experiments/003-query-edit/README.md)
 - [Experiment 005](experiments/005-comparison/README.md)
 - [Experiment 006](experiments/006-compact/README.md)
+- [Experiment 007](experiments/007-scaling/README.md)
 - [Agent working rules](AGENTS.md)
 
 There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.

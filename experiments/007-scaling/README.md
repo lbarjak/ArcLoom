@@ -1,6 +1,6 @@
 # Experiment 007 — Module discovery and edit cost
 
-Offline preflight on 2026-12-20, based on cbc8107. The live comparison is pending.
+**Status:** Offline preflight passed; one pre-registered live 80-trial cohort completed on 2026-12-20 (see the [live report](2026-12-20-live-report.md) and [sanitized results](2026-12-20-live-results.json)). Based on cbc8107.
 
 ## What scales
 
@@ -22,3 +22,5 @@ All 16 block-zero fixture cells passed including compiled C controls and graph e
 ## Planned live comparison
 
 Five randomized blocks of all 16 cells (seed 70731). Compare C with guarded updates. Both arms get the same routing table, behavioral requirements and handler vocabulary, then individual queries and one atomic edit. Report all-turn token usage, costs, latencies, correctness, wrong targets, regressions and missing trials per size and task. Separate discovery from edit costs. Guarded exposes existing Boolean predicates and conditional literal assignments to selected and event, a narrower operation set than C. The two tasks exercise different behaviors so their difference cannot isolate the effect of handler count alone.
+
+The 2026-12-20 live cohort used 285/480 submissions at provider-reported USD 0.016457064 (conservative all-480 bound USD 0.8650752). C passed 40/40 first edits and guarded 37/40 (three guarded `no_edit` length truncations); all accepted edits passed every differential case (6,951 `repeat`, 7,487 `invalidate`). Guarded paired completion tokens were higher than C in every cell/block, while a cautious total-token crossover appeared for `invalidate` versus `repeat`; fixed-target discovery overhead only, not pooled with 006.
