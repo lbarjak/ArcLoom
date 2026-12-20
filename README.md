@@ -4,12 +4,32 @@
 
 An experimental systems-language project exploring whether AI agents can produce more reliable, resource-efficient and maintainable native software when the primary representation is a typed program graph rather than human-oriented source text.
 
-> **Arc** — an edge connecting elements of a graph.  
-> **Loom** — a machine that weaves independent threads into a coherent structure.
+**Started:** December 20, 2026 · **Status:** Research and early experiments
 
-ArcLoom is the name of the language, not of an AI model. The same program should be executable without an AI at runtime.
+The first graph-encoding experiment has passed its host checks. There is no general-purpose ArcLoom compiler, settled language specification or ArcLoom application yet. The reference application already runs on real hardware in C.
 
-**Status:** Research and design, December 2026. No compiler, language standard or ArcLoom application is available yet. The initial reference target exists and runs in C.
+- [Original Le_1_Pro project](https://github.com/lbarjak/Le_1_Pro) — the working native C application and its development history.
+- [Project journey and current progress](#project-journey) — what has been done and what comes next.
+- [Research experiments](#research-experiments) — reproducible measurements and evidence.
+
+## How ArcLoom began
+
+The idea came out of a discussion between the project owner and an AI assistant about which languages are most practical when AI, rather than a human developer, writes the software. That discussion followed practical development on an obsolete Android phone: the [Le_1_Pro project](https://github.com/lbarjak/Le_1_Pro) had reached a working native C / LVGL application without the usual Java application layer.
+
+C was an interesting starting point. Its directness, portability and small runtime make it well suited to systems work, while AI changes the economics of writing and maintaining low-level code. This led to a more fundamental question: **if AI is the programmer, why should the primary representation of a program be designed around human reading and writing?**
+
+We decided to investigate a language whose authoring representation is a program graph designed for machines, while its generated C code remains available for conventional compilation and human inspection. Rather than starting with a hypothetical grammar and a Hello World example, we chose the existing Le 1 Pro application as a concrete target and C as our reference for comparison.
+
+### Why the name ArcLoom?
+
+The name emerged in our conversation about graph-based programming. The word *loom* prompted a discussion about weaving, and *arc* had a natural meaning from graph theory:
+
+- **Arc** — a directed edge that connects two elements of a graph.
+- **Loom** — a machine that interweaves threads to make a coherent fabric.
+
+A program can be understood as a collection of values, operations, conditions and state transitions that are joined by logical relationships, much like threads forming a fabric. ArcLoom combines those two ideas: **weaving the arcs of a program graph into an executable system.**
+
+We chose the name together because it describes that underlying idea rather than binding the project to a particular AI model, existing language or hardware platform. ArcLoom is the programming language, not an AI model. Its compiled programs should be executable without an AI at runtime.
 
 ## Why ArcLoom?
 
@@ -65,7 +85,7 @@ The graph encoding, data layout and editing protocol can be optimized entirely f
 
 ## First real target: Le 1 Pro
 
-Rather than inventing a language around toy examples, ArcLoom will be driven by a working, hardware-validated reference application: [**Le_1_Pro v1.3.0**](https://github.com/lbarjak/Le_1_Pro/tree/v1.3.0).
+Rather than inventing a language around toy examples, ArcLoom will be driven by the [**Le_1_Pro project**](https://github.com/lbarjak/Le_1_Pro), a working, hardware-validated reference application. The original repository contains the hardware investigation, development history, architecture and owner-validation records. The exact reference version is [**v1.3.0**](https://github.com/lbarjak/Le_1_Pro/tree/v1.3.0), which is kept fixed for comparisons.
 
 The reference is a native C / LVGL human-machine interface running on a legacy LeTV Le 1 Pro Android phone. Its three stacked red, yellow and green controls, touch selection and launcher icon were confirmed by the owner on the actual device.
 
@@ -82,21 +102,19 @@ The reference is a native C / LVGL human-machine interface running on a legacy L
 The target is **functional parity**, not a new HMI or a redesign. ArcLoom-authored application logic will be compiled to native code and integrated with the Android NDK and LVGL. Existing libraries remain dependencies; this project does not attempt to rewrite Android or LVGL. A minimal, separately identified C interoperability layer can be used while the language is young.
 
 ```mermaid
-flowchart LR
-    TOUCH["Touch events"]
-    TIMER["Timer events"]
-    CORE["ArcLoom HMI application"]
-    C["Generated C"]
-    FFI["Native interoperability"]
-    LVGL["LVGL"]
-    WIN["Android display & launcher"]
-    TOUCH --> CORE
-    TIMER --> CORE
-    CORE --> C
-    C --> FFI
-    FFI --> LVGL
-    FFI --> WIN
-    LVGL --> WIN
+flowchart TD
+    subgraph BUILD["Build time · proposed"]
+        GRAPH["ArcLoom HMI graph"] --> C["Generated C"]
+        C --> CC["Android NDK toolchain"]
+        SHIM["Native C interoperability"] --> CC
+        CC --> APK["Native APK"]
+    end
+    subgraph RUN["On the Le 1 Pro · target"]
+        TOUCH["Android touch & timer events"] --> APP["Compiled HMI logic"]
+        APP --> LVGL["LVGL rendering"]
+        LVGL --> WIN["Android display"]
+    end
+    APK --> APP
 ```
 
 The existing Le_1_Pro repository remains unchanged and is the reference oracle. The ArcLoom port is a separate project. See [the reference target and acceptance criteria](docs/le1pro-target.md).
@@ -115,27 +133,62 @@ We will compare the same behavior and test cases in idiomatic C and ArcLoom, rec
 
 Success is measured, not presumed. Both implementations must pass equivalent tests before comparing their cost or performance. The human-verified device baseline is a necessary final gate; host tests alone cannot establish visible device behavior. A useful negative result is still research progress.
 
-## Roadmap
+## Project journey
 
-| Stage | Deliverable |
-| --- | --- |
-| 0 — Foundation | Project vision, reference target, experimental protocol |
-| 1 — Language kernel | Typed graph schema, elementary values, pure operations, records, state transitions and deterministic validation |
-| 2 — C backend | Generate compilable C17, test semantics, diagnostics and native ABI boundaries |
-| 3 — HMI model | Reproduce hit-testing and touch/selection behavior; compare with the pinned C reference |
-| 4 — Frame and event integration | Checked frame operations, resource lifetimes, timer/input adapters and LVGL bindings |
-| 5 — Android port | Native API 21 build, APK/launcher and on-device parity after explicit approval |
-| 6 — Benchmark | Matched C vs ArcLoom development and runtime measurements; revise the language based on evidence |
+This is a research notebook as well as a software repository. The goal is to make the reasoning behind each decision, not just its eventual implementation, traceable for a reader joining the project later.
 
-The stages are proposals, not completion claims. Language features should be driven by the reference workload and demonstrated by small, testable milestones.
+| Date | Milestone | Outcome |
+| --- | --- | --- |
+| 2026-12-18 | Reference system completed | The original [Le_1_Pro v1.3.0](https://github.com/lbarjak/Le_1_Pro/tree/v1.3.0) native C HMI baseline was archived after hardware validation. |
+| 2026-12-20 | ArcLoom founded | A public project, an AI-first systems-language research question, and a real application target. |
+| 2026-12-20 | Core design decision | The program graph is machine-oriented; readable generated C is the human review surface. No human-friendly graph syntax is required. |
+| 2026-12-20 | [Experiment 001](experiments/001-graph-encoding/README.md) | Four reversible encodings of the same 14-node graph; byte-identical generated C; all 256 reference comparisons passed. |
+| Next | AI interaction experiment | Compare real token costs, edit correctness and repair effort with equivalent C tasks before choosing a representation. |
+
+### Roadmap
+
+| Stage | Deliverable | Status |
+| --- | --- | --- |
+| 0 — Foundation | Project vision, reference target, experimental protocol | Complete |
+| 1 — Language kernel | Typed graph schema, elementary values, pure operations, records, state transitions and deterministic validation | Exploration: Experiment 001 |
+| 2 — C backend | Generate compilable C17, test semantics, diagnostics and native ABI boundaries | Small experimental emitter only |
+| 3 — HMI model | Reproduce hit-testing and touch/selection behavior; compare with the pinned C reference | One decision tested; full model pending |
+| 4 — Frame and event integration | Checked frame operations, resource lifetimes, timer/input adapters and LVGL bindings | Planned |
+| 5 — Android port | Native API 21 build, APK/launcher and on-device parity after explicit approval | Planned |
+| 6 — Benchmark | Matched C vs ArcLoom development and runtime measurements; revise the language based on evidence | Planned |
+
+Language features will be driven by the target workload and demonstrated by small, testable milestones. Representation and AI-interaction experiments can run alongside these stages; we will not wait until the entire Android port to begin measuring our assumptions.
 
 ## Research experiments
 
-- [001 — Four encodings for one typed graph](experiments/001-graph-encoding/README.md): 14-node HMI release-decision graph, four lossless encodings of the same graph, deterministic C generation, and 256 comparisons against the pinned C reference. This is a storage-size and equivalence experiment, not yet an AI-token benchmark or language specification.
+### 001 — Four encodings for one typed graph
+
+The question was whether different machine-oriented representations of an identical decision graph can regenerate the same C code. The slice of the HMI under test decides whether a released touch should change the selected color.
+
+| Encoding | Payload size |
+| --- | ---: |
+| Object JSON | 507 bytes |
+| Tuple JSON | 214 bytes |
+| Numeric text rows | 114 bytes |
+| Fixed-width binary | 171 bytes |
+
+All four encodings round-tripped exactly, and all produced byte-identical C. The generated function was compiled with a strict C17 configuration and passed every one of the 256 input combinations against the pinned original HMI model's selection-event behavior.
+
+**What we learned:** the simplest numeric text encoding was smaller than the particular fixed-width binary encoding tested. Storage size alone does not establish AI efficiency, and the result does not select a final format.
+
+**Read the [full experiment and reproducible runner](experiments/001-graph-encoding/README.md).** The report contains the exact scope, test methodology, reference identification, commands and limitations.
+
+### Next — AI interaction and modification cost
+
+Compare direct graph representations, targeted graph queries and edit operations, and a conventional C solution on the same task. Measure actual input/output tokens, tool interactions, correctness and the number of repairs required. The model, tokenizer, task and test oracle must be controlled so that results are comparable.
+
+This experiment has not yet been run. No AI-programming-efficiency claim has been made.
 
 ## Repository
 
-- [Reference target and acceptance criteria](docs/le1pro-target.md)
+- [Original Le_1_Pro repository and project history](https://github.com/lbarjak/Le_1_Pro)
+- [Pinned reference target and acceptance criteria](docs/le1pro-target.md)
+- [Experiment 001](experiments/001-graph-encoding/README.md)
 - [Agent working rules](AGENTS.md)
 
 There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
