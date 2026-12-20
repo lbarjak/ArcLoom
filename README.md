@@ -145,7 +145,8 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 001](experiments/001-graph-encoding/README.md) | Four reversible encodings of the same 14-node graph; byte-identical generated C; all 256 reference comparisons passed. |
 | 2026-12-20 | Experiment 001 — fixed-record extension | Prompted by the comparison with RISC instruction lengths, we added two truly fixed-length encodings. The restricted 32-bit word reduced the graph payload to 65 bytes; all six encodings produced identical C and passed the reference checks. |
 | 2026-12-20 | Experiment 001 — 64-bit extension | 121 bytes with all i32 constants and a 14-bit node-ID field; 1,024-node synthetic graph round trip; all seven encodings passed the original reference comparisons. |
-| Next | AI interaction experiment | Compare real token costs, edit correctness and repair effort with equivalent C tasks before choosing a representation. |
+| 2026-12-20 | [Experiment 002](experiments/002-ai-edit/README.md) — AI edit pilot | Prepared five controlled interaction arms and a deterministic grader. All five authored fixtures passed 256/256; unchanged responses failed the three new cases. No model trials yet. |
+| Next | Independent AI trials | Measure actual model token costs, first-attempt correctness and repair effort before choosing a representation. |
 
 ### Roadmap
 
@@ -183,17 +184,24 @@ All seven encodings round-tripped exactly, and all produced byte-identical C. Th
 
 **Read the [full experiment and reproducible runner](experiments/001-graph-encoding/README.md).** The report contains the exact scope, test methodology, reference identification, commands and limitations.
 
-### Next — AI interaction and modification cost
+### 002 — AI interaction and modification cost
 
-Compare direct graph representations, targeted graph queries and edit operations, and a conventional C solution on the same task. Measure actual input/output tokens, tool interactions, correctness and the number of repairs required. The model, tokenizer, task and test oracle must be controlled so that results are comparable.
+We prepared a controlled edit task: an eligible repeat tap on the already selected control emits a new clear-selection event. This is a hypothetical benchmark change, not a modification of the original application.
 
-This experiment has not yet been run. No AI-programming-efficiency claim has been made.
+Five interfaces are prepared: a conventional C expression, full object JSON graph, full numeric graph, full 64-bit graph as hexadecimal text, and a targeted numeric graph patch. The offline grader compiles each accepted response and checks all 256 input combinations. All five authored fixture responses passed, whereas unchanged responses failed exactly the three new cases.
+
+The targeted graph patch fixture required only 72 answer bytes versus 133 for the C expression fixture, while its full prompt was longer. This illustrates why both sides of the interaction and its correctness must be measured, not just stored graph size.
+
+**[Read Experiment 002 and its reproducible preparation/grading instructions](experiments/002-ai-edit/README.md).**
+
+The next step is independent model trials with a fixed model, fresh contexts, recorded settings and actual token usage. No model invocations, AI-token measurements or AI-programming-efficiency claims have been made yet.
 
 ## Repository
 
 - [Original Le_1_Pro repository and project history](https://github.com/lbarjak/Le_1_Pro)
 - [Pinned reference target and acceptance criteria](docs/le1pro-target.md)
 - [Experiment 001](experiments/001-graph-encoding/README.md)
+- [Experiment 002](experiments/002-ai-edit/README.md)
 - [Agent working rules](AGENTS.md)
 
 There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
