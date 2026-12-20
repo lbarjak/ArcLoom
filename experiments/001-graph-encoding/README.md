@@ -1,7 +1,7 @@
-# Experiment 001 — Four encodings for one typed graph
+# Experiment 001 — Six encodings for one typed graph
 
 **Date:** 2026-12-20  
-**Status:** Completed initial host experiment; no production representation selected.
+**Status:** Initial host experiment plus fixed-record extension completed; no production representation selected.
 
 ## Question
 
@@ -24,19 +24,56 @@ Tested with Python 3.12.16 and GCC 14.2.0 on a Linux host. The test generates C1
 | Compact object JSON | 507 | PASS | Identical |
 | Compact tuple JSON | 214 | PASS | Identical |
 | Numeric text rows | 114 | PASS | Identical |
-| Fixed-width little-endian binary | 171 | PASS | Identical |
+| Fixed-width fields, variable-length binary records | 171 | PASS | Identical |
+| Fixed 17-byte binary records | 247 | PASS | Identical |
+| Fixed 32-bit words (restricted domain) | 65 | PASS | Identical |
 
-Numeric rows were 77.5% smaller than object JSON for this graph. The binary format uses fixed-width identifiers and operands, and was intentionally not optimized for compression. It is not representative of the smallest possible binary representation.
+In the initial four-format comparison, numeric rows were 77.5% smaller than object JSON for this graph. The original 171-byte binary format uses fixed-width identifiers and operands, but a variable record length depending on arity. It is not a fixed-instruction-width format.
+
+The follow-up discussion compared this to the uniform instruction length used in many RISC instruction sets. We added two genuinely fixed-record encodings to test the idea. The compact 32-bit word was 43.0% smaller than numeric rows; the full-width record was larger than the original variable-record binary format. Compactness depends on both record size and representational limits.
 
 The measurement is exact serialized payload bytes. The common external instruction vocabulary, ABI, decoder definitions, compiler, and schema metadata shared by all formats are excluded. There is no pretty-print whitespace in JSON or trailing newline in the measured rows; no compression is applied. These lengths are not token counts.
 
-- Exact graph round trips and deterministic re-encoding: 4/4.
-- Identical generated C: 4/4.
-- Rejected malformed graphs (invalid result, duplicate ID, operand type mismatch, forward/undefined reference): 16/16 combinations of format and case.
-- Finite input combinations: 256 (two Boolean inputs and three controls with four values each). All four evaluator paths, the compiled generated C event, and the original C model's emitted event agreed for all inputs. The original C model's resulting selection was also checked against the event's expected effect.
+- Exact graph round trips and deterministic re-encoding: 6/6.
+- Identical generated C: 6/6.
+- Rejected malformed graphs (invalid result, duplicate ID, operand type mismatch, forward/undefined reference): 24/24 combinations of format and case.
+- Additional fixed-record tests passed: direct record addressing, exact length, truncated/trailing data, invalid opcodes, nonzero unused fields, signed-immediate boundaries, and explicit node-ID boundaries. Out-of-domain values are rejected, not silently truncated.
+- Finite input combinations: 256 (two Boolean inputs and three controls with four values each). All six evaluator paths, the compiled generated C event, and the original C model's emitted event agreed for all inputs. The original C model's resulting selection was also checked against the event's expected effect.
 - No Android device, ADB, APK, root, or LVGL execution was involved.
 
 The finite input domain was exhaustively enumerated for this specific projected decision. Inactive combinations include some otherwise unreachable model states. The experiment does not cover hit geometry, clearing the active gesture, the entire event handler, frame code or application lifecycle. It is not a formal proof.
+
+## Fixed-record extension
+
+The common binary header is 9 bytes: one version byte, an unsigned 32-bit result node ID and an unsigned 32-bit node count, all little endian.
+
+### Full-width fixed record (17 bytes)
+
+| Field | Width |
+| --- | ---: |
+| Explicit node ID | 4 bytes, unsigned |
+| Opcode | 1 byte |
+| Operand A | 4 bytes, signed |
+| Operand B | 4 bytes, signed |
+| Operand C | 4 bytes, signed |
+
+Unused operands are zero. This preserves the complete field domain of the original binary encoding with a fixed record size of 17 bytes. The 14-node graph therefore requires **9 + 14 × 17 = 247 bytes**.
+
+### Compact RISC-inspired word (32 bits)
+
+```text
+31     29 28       24 23        16 15         8 7          0
++--------+-----------+------------+------------+------------+
+| opcode |  node ID  | operand A  | operand B  | operand C  |
++--------+-----------+------------+------------+------------+
+   3 bits    5 bits       8 bits       8 bits       8 bits
+```
+
+For the constant opcode, the three operand slots are interpreted together as a signed 24-bit immediate. Other operations retain three 8-bit operand slots; unused slots must be zero. Every record occupies exactly four bytes regardless of operation or arity. The 14-node graph requires **9 + 14 × 4 = 65 bytes**.
+
+This compact form is deliberately restricted: up to eight opcode values, explicit node IDs 0–31 (at most 32 distinct nodes), and signed immediate constants from -8,388,608 through 8,388,607. It cannot encode the full original i32 constant domain or arbitrary node IDs. Larger values, larger graphs and operations with additional operands would need an extended encoding or an external table. The full-width record is retained as the comparison that does not impose these narrower limits.
+
+Given the common header and fixed record size, the offset of record index i is header size + i × record size. This is direct **record-position** addressing, not necessarily direct node-ID addressing; sparse node IDs still require a mapping. The experiment establishes compactness for this graph and the tested constraints, not a production ISA or a demonstrated improvement in model token usage, edit reliability or execution speed.
 
 ## Run
 
