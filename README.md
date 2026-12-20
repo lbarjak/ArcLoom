@@ -4,18 +4,24 @@
 
 An experimental systems-language project exploring whether AI agents can produce more reliable, resource-efficient and maintainable native software when the primary representation is a typed program graph rather than human-oriented source text.
 
-**Started:** December 20, 2026 · **Status:** Research and early experiments
+**Started:** December 20, 2026 · **Status:** Initial research series completed through Experiment 008; experimental host-side prototypes
 
 The prototype generates C17 from small typed graphs. The original C application runs on the device. ArcLoom testing so far covers host-side models and edits. The project has no general-purpose compiler or device port yet.
 
 ## Findings through Experiment 008
 
-For the two HMI changes tested, **C had lower median API cost in every measured size and depth comparison**. Some ArcLoom edits used fewer total tokens. Those reductions did not produce a cost crossover.
+For the two HMI changes tested, **C had lower median API cost in all 16 size/task and depth/task comparisons in Experiments 007 and 008.** Some ArcLoom edits used fewer total tokens, but completion-token use and API costs remained higher at the measured cell medians. These are measurements of model-assisted editing, not native execution performance.
 
 | Study | Variable | C first-edit passes | Guarded first-edit passes |
 | --- | --- | ---: | ---: |
 | [007 charts](experiments/007-scaling/README.md#live-scaling-charts) | Independent module count | 40/40 | 37/40 |
 | [008 charts](experiments/008-depth/README.md) | Forwarding aliases along a path | 40/40 | 35/40 |
+
+In Experiment 007, the median cost ratio (ArcLoom/C) ranged from 1.307 to 2.153. In Experiment 008 it ranged from 1.113 to 2.069. Each ratio compares the median costs of five attempts per arm in a cell, including unsuccessful attempts. A ratio below 1 would favor ArcLoom.
+
+![Experiment 007: API cost ratio by module count and task](experiments/007-scaling/charts/cost_ratio.svg)
+
+![Experiment 008: API cost ratio by dependency depth and task](experiments/008-depth/charts/cost_ratio.svg)
 
 Both interfaces located the right source on the first query in all 80 depth trials. Three guarded edits used invalid predicates, one trial ran out of calls and one hit the output limit. All accepted edits passed the differential tests. These results cover one model and provider, five trials per cell and synthetic variations on one HMI. The studies are reported separately. Broader claims about language choice would require other workloads.
 
@@ -142,7 +148,7 @@ We will compare the same behavior and test cases in idiomatic C and ArcLoom, rec
 - Generated executable size, memory use, execution and display performance on the same target.
 - The amount of handwritten platform code and the cost of the language tools themselves.
 
-Success is measured, not presumed. Both implementations must pass equivalent tests before comparing their cost or performance. The human-verified device baseline is a necessary final gate; host tests alone cannot establish visible device behavior. A useful negative result is still research progress.
+Success is measured, not presumed. Both implementations are evaluated against equivalent tests. Editing-cost comparisons include failed attempts, and successful-only summaries are reported separately. Native runtime comparisons require equivalent passing implementations on the same target. The human-verified device baseline is a necessary final gate; host tests alone cannot establish visible device behavior. A useful negative result is still research progress.
 
 ## Project journey
 
@@ -164,7 +170,8 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 2026-12-20 | [Experiment 006](experiments/006-compact/2026-12-20-live-report.md) — guarded conditional updates vs semantic and C | Pre-registered 15-trial live run (5 blocks × 3 arms, seed 1904197957) with `deepseek/deepseek-v4.1-flash-1214` pinned to Relace `relace/prime`, query+single-edit tools and 4096-token limit: `c` 5/5 and `guarded` 5/5 first-edit correct (all 5,769/5,769 cases each); `semantic` 3/5 correct, retaining one rejected malformed edit and one accepted edit failing 4,212/5,769 cases. 30/75 submissions used; provider-reported cost USD 0.001684348 (all-75 bound USD 0.221184). All-turn completion-token medians: C 366, guarded 722, semantic 1,122; guarded edit arguments 148 bytes vs semantic median 1,139. Descriptive single-task n=5 results; guarded vocabulary is deliberately narrower. |
 | 2026-12-20 | [Experiment 007](experiments/007-scaling/2026-12-20-live-report.md) — module discovery and edit cost | Pre-registered 80-trial live cohort (4 sizes × 2 tasks × 2 arms × 5 blocks, seed 70731, exact `scaling.schedule()`), exact `relace/prime` pin, 2048 max completion tokens, 24,576-byte context cap: 285/480 submissions used, provider-reported USD 0.016457064 (all-480 bound USD 0.8650752). C 40/40 first-edit correct; guarded 37/40 (three length-truncated `no_edit` failures retained); all 77 accepted edits passed every case (6,951 `repeat`, 7,487 `invalidate`). Paired guarded completion tokens were higher in every block; cautious total-token crossover by task. Fixed-target discovery overhead only; not pooled with 006. |
 | 2026-12-20 | [Experiment 008](experiments/008-depth/2026-12-20-live-report.md) — dependency depth at fixed workspace size | Pre-registered 80-trial live cohort (4 depths 1/2/4/8 × 2 tasks × 2 arms × 5 blocks, seed 80853, exact `depth.schedule()`), exact `relace/prime` pin, 2048 max completion tokens, 24,576-byte context cap: 283/480 submissions used, provider-reported USD 0.018215576 (all-480 bound USD 0.8650752). All 80/80 first queries targeted the resolved source; C 40/40 first-edit correct, guarded 35/40 (three invalid-predicate edit rejections, one six-call wrong-query no-edit and one length-truncated no-edit retained); all 75 accepted edits passed every case, 0 wrong final targets, 0 unedited-module changes. Guarded/C median cost ratios >1 in every cell; cautious total-token depth/task crossover. Fixed eight-module workspace; not pooled with 006 or 007. |
-| Next | Larger and independent AI trials | Extend the scoped-interface comparison to larger programs, multiple held-out tasks and stronger untrusted-code/device boundaries; single-task n=5 results are not evidence of general representation superiority. |
+| 2026-12-20 | Research series consolidated | Experimental sources, reports, per-trial data and charts consolidated on `main`; the completed development branch history is preserved. |
+| Open question | Further research, if pursued | Does an AI-facing semantic interface help on genuinely different workloads, deeper computation or with other models? The current two-task HMI evidence does not establish general language superiority. |
 
 ### Roadmap
 
@@ -176,7 +183,7 @@ This is a research notebook as well as a software repository. The goal is to mak
 | 3 — HMI model | Reproduce hit-testing and touch/selection behavior; compare with the pinned C reference | Portable state/geometry projection tested in Experiment 003; full model and device integration pending |
 | 4 — Frame and event integration | Checked frame operations, resource lifetimes, timer/input adapters and LVGL bindings | Planned |
 | 5 — Android port | Native API 21 build, APK/launcher and on-device parity after explicit approval | Planned |
-| 6 — Benchmark | Matched C vs ArcLoom development and runtime measurements; revise the language based on evidence | Planned |
+| 6 — Benchmark | Matched C vs ArcLoom development and runtime measurements; revise the language based on evidence | Host edit-cost studies 002, 005–008 complete; target-runtime comparison pending |
 
 Language features will be driven by the target workload and demonstrated by small, testable milestones. Representation and AI-interaction experiments can run alongside these stages; we will not wait until the entire Android port to begin measuring our assumptions.
 
@@ -216,15 +223,17 @@ Two independent live cohorts have since been run with recorded settings, prompt 
 
 ### 003 — Query/edit rather than raw graph encoding
 
-A new interactive prototype lets an AI discover named handlers, read bounded dependency slices and replace typed output roots atomically without constructing binary words or manually allocating IDs. A scoped C query/edit control has equivalent selective access to the archived HMI source. The offline exercise covers a substantially larger portable state/geometry workload and passes host differential tests before and after the hypothetical repeat-tap change. The graph exposes only 12 of 152 nodes in its authored interaction, but its complete request/response payload is still larger than C's. This is feasibility evidence for the interface, not evidence of fewer model tokens. The prototype is in-memory and has no new binary codec or production compiler.
+A new interactive prototype lets an AI discover named handlers, read bounded dependency slices and replace typed output roots atomically without constructing binary words or manually allocating IDs. A scoped C query/edit control has equivalent selective access to the archived HMI source. The offline exercise covers a substantially larger portable state/geometry workload and passes host differential tests before and after the hypothetical repeat-tap change. A review of the 10,000 seeded transitions found that none emitted a selection event; subsequent experiments use explicit gesture traces and held-out cases to improve behavioral coverage. The prototype's integer types alone do not enforce all domain invariants. The graph exposes only 12 of 152 nodes in its authored interaction, but its complete request/response payload is still larger than C's. This is feasibility evidence for the interface, not evidence of fewer model tokens. The prototype is in-memory and has no new binary codec or production compiler.
 
 **[Read Experiment 003 and the reproducible query/edit demonstration](experiments/003-query-edit/README.md).**
+
+The proposed Experiment 004 semantic interface was incorporated into the Experiment 005 prototype; there was no standalone 004 live cohort.
 
 ### 005 — Scoped C, graph and semantic live edit trials
 
 The first live tool-using comparison ran 15 pre-registered trials (five per arm: scoped C, graph node query/edit, and semantic named-expression query/edit) on the identical repeat-release task. Requests went directly to `deepseek/deepseek-v4.1-flash-1214` through one pinned OpenRouter endpoint (`relace/prime`, priority tier, fallbacks disabled), with identical task/ABI facts, arm-specific concise tool schemas, temperature 0.0, low reasoning, 4096 max completion tokens and a 32 KiB context bound. Tool access was limited to catalog/query/inspect and one final edit; model edits were validated for scope and freshness, then compiled and executed only in a no-network, no-secret, no-host-write `bwrap` sandbox and compared against a pinned-reference oracle on 841 pilot plus 4,928 held-out cases.
 
-All 15 trials reached an accepted first edit and passed 5,769/5,769 cases each (graph evaluator and generated C agreed with the oracle; evaluator-vs-C mismatches 0). The run used 52 of 75 allowed submissions; provider-reported cost was USD 0.002800984 against a pre-registered conservative all-75-call bound of USD 0.221184. Cross-arm token/latency/cost differences on this single small task are descriptive only; no failure modes occurred, while the unchanged baseline fails 28/5,769 cases. Raw envelopes, hidden reasoning, credentials and private ledger data were not published.
+All 15 trials reached an accepted first edit and passed 5,769/5,769 cases each (graph evaluator and generated C agreed with the oracle; evaluator-vs-C mismatches 0). The run used 52 of 75 allowed submissions; provider-reported cost was USD 0.002800984 against a pre-registered conservative all-75-call bound of USD 0.221184. The semantic arm had the lowest total-token sum (25,737 versus C's 26,392), but its reported cost was higher (USD 0.001030756 versus USD 0.000689440). Cross-arm token/latency/cost differences on this single small task are descriptive only; no trial failures occurred, while the unchanged baseline fails 28/5,769 cases. Raw envelopes, hidden reasoning, credentials and private ledger data were not published.
 
 **[Read the Experiment 005 report and data](experiments/005-comparison/README.md).**
 
@@ -238,7 +247,7 @@ The guarded prototype exports shared expressions under view-local names and allo
 
 The scaling cohort placed a fixed target module `panel00` among 1, 3, 10 or 33 independent HMI modules (catalog lengths 20–628 compact JSON bytes) under two behavior tasks. Five randomized blocks of all 16 cells (80 trials, seed 70731) compared C exact-substring edits against guarded predicate/literal updates, with identical catalog, task, panel00 and ABI context for paired arms. All 80 trials were attempted with 285/480 submissions and provider-reported cost USD 0.016457064 against a pre-registered all-480 conservative bound of USD 0.8650752. C passed 40/40 first edits; guarded passed 37/40, retaining three length-truncated `no_edit` failures; all 77 accepted edits passed all 6,951 `repeat` or 7,487 `invalidate` cases. Guarded used more completion tokens than C in every paired block, but smaller edit arguments, and total-token medians showed a cautious task-dependent crossover (`guarded` lower for `invalidate`, higher for `repeat`). The fixed target and independent modules measure catalog/discovery overhead only, not dependency depth or linked compilation; results are descriptive and not pooled with Experiment 006.
 
-**[Read the Experiment 007 report and data](experiments/007-scaling/2026-12-20-live-report.md).**
+**[Read the Experiment 007 report and data](experiments/007-scaling/2026-12-20-live-report.md) · [See the charts and reproduction commands](experiments/007-scaling/README.md#live-scaling-charts).**
 
 ### 008 — Dependency depth at fixed workspace size
 
@@ -259,7 +268,7 @@ Every workspace held eight independent HMI modules, 30 forwarding aliases and ei
 - [Experiment 008](experiments/008-depth/README.md)
 - [Agent working rules](AGENTS.md)
 
-There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
+There is intentionally no ArcLoom installation or application build command yet. Each experiment has its own reproducible host-only runner or documented protocol. Running the offline controls does not require paid model inference; live drivers are separate.
 
 ## Licensing and independence
 
