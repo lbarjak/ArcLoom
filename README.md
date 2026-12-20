@@ -129,12 +129,16 @@ Success is measured, not presumed. Both implementations must pass equivalent tes
 
 The stages are proposals, not completion claims. Language features should be driven by the reference workload and demonstrated by small, testable milestones.
 
+## Research experiments
+
+- [001 — Four encodings for one typed graph](experiments/001-graph-encoding/README.md): 14-node HMI release-decision graph, four lossless encodings of the same graph, deterministic C generation, and 256 comparisons against the pinned C reference. This is a storage-size and equivalence experiment, not yet an AI-token benchmark or language specification.
+
 ## Repository
 
 - [Reference target and acceptance criteria](docs/le1pro-target.md)
 - [Agent working rules](AGENTS.md)
 
-There is intentionally no installation or build command yet. Documented commands will be added when an actual, tested implementation exists.
+There is intentionally no ArcLoom installation or application build command yet. The experiment above has its own reproducible host-only runner.
 
 ## Licensing and independence
 
