@@ -275,3 +275,19 @@ There is intentionally no ArcLoom installation or application build command yet.
 ArcLoom is public. A project-wide license has not yet been selected; public visibility alone is not a license grant. The referenced Le_1_Pro source stays in its own repository. Dependencies retain their original licenses.
 
 No signing keys, credentials, APKs, device dumps, or personal device data are published here.
+
+## Conclusions and Lessons Learned
+
+The original question was not which existing human-designed programming language an AI can use most efficiently, but whether a language designed by AI for AI, without a human-readable authoring syntax, could outperform C in practical systems development.
+
+The initial research series yielded several lessons:
+
+- **Compact storage is not the same as AI efficiency.** Experiment 001 demonstrated reversible, compact graph encodings, but Experiment 002 showed that shorter byte representations did not necessarily reduce model token usage. The 64-bit hexadecimal interface failed to produce an edit in all five attempts of the pinned repeat.
+- **Structural correctness is valuable but does not guarantee economical editing.** Typed graph queries, atomic edits and deterministic generation of C were demonstrated. However, the graph and semantic interfaces did not outperform the scoped C control on API cost in the live comparison of Experiment 005. The narrower guarded interface improved on the semantic editor but still cost more than C in the tested scaling and depth cohorts.
+- **Fewer tokens do not necessarily mean lower API cost.** Some semantic or guarded interactions consumed fewer total tokens than C, while greater completion-token usage outweighed those savings under the tested pricing.
+- **No API-cost crossover was observed.** Increasing the synthetic workspace size from 152 to 5,016 graph nodes or the forwarding dependency depth from 1 to 8 did not reverse the cost advantage of C. C had lower median API cost in every measured size/task and depth/task cell. In those two experiments, C also achieved 80/80 first-edit successes versus 72/80 for the guarded interface.
+- **The model may be part of the language design problem.** A model trained extensively on existing human-designed languages may be better adapted to those languages than to a new machine-oriented representation. Jointly developing a program representation and the model that uses it is a possible future research direction, not a result established by these experiments.
+
+The initial series ends with a useful negative result: the tested AI-first interfaces did not outperform C in API cost on the chosen workloads. This does not establish that C is universally superior or that a more effective AI-native language is impossible. The evidence is limited to one model, a small reference application, two principal behavior changes, synthetic scaling and depth variations, and small live cohorts. Native runtime performance and full on-device parity have not been evaluated for ArcLoom.
+
+The original research question remains open. The repository preserves the experimental implementations, measurement protocols, data and charts so that others can reproduce the results or investigate alternative representations and models.
